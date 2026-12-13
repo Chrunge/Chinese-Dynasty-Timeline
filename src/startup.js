@@ -7,12 +7,12 @@ $('.periods').innerHTML='<button data-period="all" class="active">全景</button
  const initialDate=Zhou.Time.decode(timelineBounds.cursor);
  $('#yearEra').value=initialDate.era;$('#year').value=initialDate.year;$('#year').min=1;
  const topicId=D.datasetId||D.timeline?.topic||'zhou';
- const brand=Zhou.Branding?.resolve(D,topicId)||{logoChar:isZhouTopic?'周':'史',title:D.title||'历史对照图',subtitle:timelinePeriods.map(p=>p.name).join(' · '),slogan:'同一时刻，政权之间。',intro:'点击君主、人物与事件阅读生平和史源。',statusLabel:'ⓘ 资料状态：原典与年表整理 · 异说可展开核对'};
+ const brand=Zhou.Branding?.resolve(D,topicId)||{logoChar:isZhouTopic?'周':'史',title:D.title||'历史对照图',subtitle:timelinePeriods.map(p=>p.name).join(' · '),slogan:'同一时刻，政权之间。',intro:'点击君主、人物与事件阅读生平和史源。',statusLabel:'读图与史源'};
  document.title=brand.title;
  for(const [selector,text] of [['#logoChar',brand.logoChar],['#siteTitle',brand.title],['#siteSubtitle',brand.subtitle],['#siteSlogan',brand.slogan],['#siteIntro',brand.intro],['#dataStatusLabel',brand.statusLabel]]){const node=$(selector);if(node)node.textContent=text;}
  $('.brand h1').textContent=brand.title;$('.intro p').textContent=brand.intro;
- $('.workspace').setAttribute?.('aria-label',brand.title+'时间线');
- $('.searchHelp').textContent='按名称匹配，↑/↓ 选择结果，Enter 打开详情；全站范围包含本专题未选政权。简介中的提及会单独标注。';
+ $('.workspace').setAttribute?.('aria-label',brand.title);
+ $('.searchHelp').textContent='用 ↑ ↓ 选中条目，按 Enter 阅读。搜索范围可切换到已选政权。';
  if($('#reportDataError')&&typeof URLSearchParams==='function'){
   const topicName=Zhou.Branding.topicName(D.catalog?.find(t=>t.id===topicId)||{id:topicId,name:({'zhou':'周朝'}[topicId])});
   const params=new URLSearchParams({template:'data-correction.yml',topic:topicName,reference_year:fmt(timelineBounds.cursor)});

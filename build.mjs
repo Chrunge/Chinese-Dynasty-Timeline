@@ -14,7 +14,10 @@ const brandingContext={};runInNewContext(read('./src/core/branding.js'),branding
 const branding=brandingContext.Zhou.Branding;
 const escapeBrand=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const textSlot=(html,id,value)=>html.replace(new RegExp('(<[^>]+\\bid="'+id+'"[^>]*>)[\\s\\S]*?(</[^>]+>)'),(_,a,b)=>a+escapeBrand(value)+b);
-const displayData=(data,id)=>({...data,title:branding.resolve(data,id).title});
+const displayData=(data,id)=>{
+  const editorial=branding.resolve(data,id);
+  return {...data,title:editorial.title,editorial,readerText:branding.readerText};
+};
 const bundles = {
   'app.js': ['src/core/time.js', 'src/core/person-activities.js', 'src/core/branding.js', 'src/core/figures.js', 'src/core/correction.js', 'src/core/presentation.js', 'src/core/biography.js', 'src/core/history.js', 'src/core/search.js', 'src/core/state.js', 'src/core/combinations.js', 'src/core/navigation.js', 'src/core/reading.js', 'src/core/view-link.js', 'src/core/entity-links.js', 'src/adapters/storage.js', 'src/adapters/timeline-dom.js', 'src/ui/experience.js', 'src/ui/accessibility.js', 'src/core/time-slice.js', 'src/ui/time-slice.js', 'src/ui/gestures.js', 'src/ui/tenure-tooltip.js', 'src/ui/detail-sheet.js', 'src/ui/view.js', 'src/ui/figures.js', 'src/app.js', 'src/ui/search-details.js', 'src/ui/timeline.js', 'src/ui/navigation-details.js', 'src/ui/controls.js', 'src/ui/topbar.js', 'src/startup.js'],
   'study.js': ['src/study.js'],
@@ -60,7 +63,7 @@ outputs.set('style.css', ['src/style.css','src/ui/experience.css','src/ui/gestur
 for(const dataset of datasets){
   const topic={...dataset,name:branding.topicName(dataset)};
   let template=read('./src/index.html').replace('src="data.js"',`src="${topic.asset}"`);
-  template=template.replace('<!-- topic-navigation -->','<nav class="topicNav" aria-label="历史时期">'+catalog.map(t=>`<a href="${t.page}" data-topic="${t.id}">${escapeBrand(branding.topicName(t))}</a>`).join('')+'<span>同一资料库 · 各时期独立阅读与导出</span></nav>');
+  template=template.replace('<!-- topic-navigation -->','<nav class="topicNav" aria-label="历史时期">'+catalog.map(t=>`<a href="${t.page}" data-topic="${t.id}">${escapeBrand(branding.topicName(t))}</a>`).join('')+'</nav>');
   template=applyTopicTemplate(template,topic,displayData(projections.get(topic.id),topic.id),pngDir?'png':'svg');
   const brand=branding.resolve(projections.get(topic.id),topic.id);
   for(const [id,value] of Object.entries({logoChar:brand.logoChar,siteTitle:brand.title,siteSubtitle:brand.subtitle,siteSlogan:brand.slogan,siteIntro:brand.intro,dataStatusLabel:brand.statusLabel}))template=textSlot(template,id,value);

@@ -80,7 +80,7 @@ test('原生任期sources数组保留原典名称并去重，缺少旧source单U
  const data=await dataset('three-kingdoms'),ruler=data.states.flatMap(s=>s.rulers)[0],native={title:'《三国志》原典入口',url:'https://zh.wikisource.org/wiki/三國志'};
  delete ruler.source;ruler.sources=[native,null,{title:'无URL'},native];ruler.biography={summary:'原生任期来源边界',sources:[native]};
  const app=bootSource(data);app.run(`showRuler(${JSON.stringify(ruler.id)})`);
- const sources=app.el('#detailBody').innerHTML.split('<h4>核查来源</h4>')[1].split('<div class="related">')[0];
+ const sources=app.el('#detailBody').innerHTML.split('<h4>史料出处</h4>')[1].split('<div class="related">')[0];
  assert.match(sources,/《三国志》原典入口/);assert.doesNotMatch(sources,/《史记》|无URL|href="undefined"/);assert.equal((sources.match(/<a /g)||[]).length,1);
 });
 test('view/新组合/阅读位置/访问记录写timeEncoding并可恢复CE零负坐标',async()=>{

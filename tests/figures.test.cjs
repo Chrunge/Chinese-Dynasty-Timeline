@@ -317,24 +317,24 @@ test('Zhou.createFiguresModel: 四大母题分类与显示名映射及Intro文�
   assert.equal(groups.length, 4, '四大分类均有人物应全部返回');
 
   const g1 = groups.find(g => g.key === '铁血变法与破局者');
-  assert.equal(g1.name, '铁血变法与破局者');
-  assert.equal(g1.intro, '身处秩序困局，以铁腕法令革弊破局。');
+  assert.equal(g1.name, '变法与治国');
+  assert.equal(g1.intro, '他们怎样改动旧制度，又遇到了哪些阻力？');
   assert.equal(g1.count, 1);
 
   const g2 = groups.find(g => g.key === '文人挂帅与定鼎孤臣');
-  assert.equal(g2.name, '文人挂帅与定鼎孤臣');
-  assert.equal(g2.intro, '危难之际执掌枢机或挂帅三军，力挽狂澜。');
+  assert.equal(g2.name, '将相与战事');
+  assert.equal(g2.intro, '从朝堂到战场，看文臣武将如何应对危局。');
   assert.equal(g2.count, 1);
 
   const g3 = groups.find(g => g.key === '时代风暴中的文史巨擘');
   assert.equal(g3.key, '时代风暴中的文史巨擘', '第三类内部key兼容');
-  assert.equal(g3.name, '时代风暴中的文史与科学巨擘', '第三类显示名改为文史与科学巨擘');
-  assert.equal(g3.intro, '在乱世贬谪或实学探索中铸就文化与科学巅峰。');
+  assert.equal(g3.name, '文史与科学');
+  assert.equal(g3.intro, '读他们留下的著作，也看他们生活的时代。');
   assert.equal(g3.count, 1);
 
   const g4 = groups.find(g => g.key === '绝境逆旅与隐忍权谋者');
-  assert.equal(g4.name, '绝境逆旅与隐忍权谋者');
-  assert.equal(g4.intro, '历经多朝更迭与权力漩涡，隐忍谋国或全身存民。');
+  assert.equal(g4.name, '进退与抉择');
+  assert.equal(g4.intro, '朝代更替、政局动荡时，他们如何选择去留？');
   assert.equal(g4.count, 1);
 });
 
@@ -658,7 +658,7 @@ test('Zhou.createFiguresGallery: 标准提示与全部/核心两组切换', () =
   gallery.open();
 
   // 1. 验证标准提示
-  assert(container.innerHTML.includes('★ 精选自跨越多朝周期、身处历史暴风眼、命运极具戏剧张力的非君主代表人物'));
+  assert(container.innerHTML.includes('点姓名读小传，点分类在时间线上查看相关人物。'));
 
   // 2. 验证默认全部本朝人物（包含商鞅与公孙衍）
   assert(container.innerHTML.includes('商鞅'));
@@ -788,7 +788,7 @@ test('Zhou.createFiguresGallery: 分类标题为原生button并调用onCategory'
   });
 
   assert.equal(categoryEvent?.key, '铁血变法与破局者');
-  assert.equal(categoryEvent?.label, '铁血变法与破局者');
+  assert.equal(categoryEvent?.label, '变法与治国');
   assert.equal(categoryEvent?.count, 1);
   assert(categoryEvent?.personIds.has('p-shang-yang'));
 

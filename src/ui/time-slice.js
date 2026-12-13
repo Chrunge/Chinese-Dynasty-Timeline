@@ -31,7 +31,7 @@
     title.textContent='同年对照';node('p','请选择有效的参考年份。',content);
    }else{
     const slice=model.at(year);title.textContent=slice.label+' · 同年对照';
-    node('p','显示当前专题全部存续政权，不受时间轴勾选项影响。元年据明确的采用纪年计算；同年在位不等于参与当年事件。',content).className='timeSliceNote';
+    node('p','列出本专题当年的全部政权，包括时间线上未勾选的政权。',content).className='timeSliceNote';
     const states=group('存续政权（'+slice.states.length+'）',content);
     if(!slice.states.length)node('p','资料中未记录当年存续的政权。',states);
     const stateList=node('ul',undefined,states);
@@ -39,10 +39,10 @@
      const item=node('li',undefined,stateList);item.className='timeSliceState';item.setAttribute('data-slice-state',row.state.id);
      button('country:'+row.state.id,row.state.name,item,next);
      if(row.interruption){
-      node('p','政权中断 · 不列连续在位君主',item).className='timeSliceInterruption';
+      node('p','政权中断',item).className='timeSliceInterruption';
       const note=row.interruption.reason||row.interruption.note||row.interruption.label;
       if(note)node('p',note,item);
-     }else if(!row.rulers.length)node('p','当年君主未详（不据空缺补推）。',item);
+     }else if(!row.rulers.length)node('p','当年君主未详。',item);
      else{
       if(row.rulers.length>1)node('p','当年有多位任期记录（并立或同年交替，详见各任期）。',item).className='timeSliceNote';
       const rulers=node('ul',undefined,item);
@@ -50,7 +50,7 @@
        const ruler=node('li',undefined,rulers);
        button('ruler:'+entry.ruler.id,entry.ruler.name,ruler,next);
        node('span',(entry.ruler.role?' · '+entry.ruler.role:'')+' · 采用纪年：'+entry.regnal.label,ruler);
-        if(entry.ruler.approx||entry.ruler.dating?.level==='inferred'||entry.ruler.dating?.level==='disputed')node('p',entry.ruler.dating?.reason||'该任期含约年、推定或异说，年次依采用口径计算，详见任期说明。',ruler).className='timeSliceNote';
+        if(entry.ruler.approx||entry.ruler.dating?.level==='inferred'||entry.ruler.dating?.level==='disputed')node('p',(Zhou.Branding?.readerText??(text=>text))(entry.ruler.dating?.reason)||'纪年有待考证。',ruler).className='timeSliceNote';
       }
      }
     }
@@ -58,7 +58,7 @@
     if(!slice.events.length)node('p','无当年事件记录。',events);
     else{const list=node('ul',undefined,events);for(const event of slice.events){const item=node('li',undefined,list);button('event:'+event.id,event.title||event.name||event.id,item,next);}}
     const people=group('人物活动记载（'+slice.people.length+'）',content);
-    node('p','仅列明确系于当年的活动记录；不由生卒或分散事迹推断连续活跃期，也不表示该年所有在世人物。',people).className='timeSliceNote';
+    node('p','这里只列出当年有活动记载的人物。',people).className='timeSliceNote';
     if(!slice.people.length)node('p','无明确系于当年的人物活动记录。',people);
     else{
      const list=node('ul',undefined,people);

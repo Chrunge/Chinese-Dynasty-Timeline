@@ -109,7 +109,7 @@ JSON 是附带时间编码和来源的对照快照，不是可重新导入的原
 
 ## 兼容与验收
 
-[固定周朝基线](../tests/zhou-baseline.test.cjs)读取[固定样本](../tests/fixtures/zhou-baseline.json)，覆盖旧查询、同年即位/条带、中断复国、秦前221年阶段、v1分享、旧阅读恢复、JSON下载、图页文字和来源异说。不得用当前实现重算预期或覆盖 fixture 来消除回归。仅导出运行日期归一化，真实年份、名称、日期口径、来源和数组身份保持检查。
+[固定周朝基线](../tests/zhou-baseline.test.cjs)读取[固定样本](../tests/fixtures/zhou-baseline.json)，覆盖旧查询、同年即位/条带、中断复国、秦前221年阶段、v1分享、旧阅读恢复、JSON下载、图页文字和来源异说。不得用当前实现重算预期或覆盖 fixture 来消除回归。[阅读文案样本](../tests/fixtures/zhou-reading-copy.json)单独锁定两条分享详情的正文和导出范围说明。其余字段仍对照原样本，只有导出运行日期做归一化处理。
 
 [传记固定投影](../tests/fixtures/biography-projections.json)和[七专题原件投影](../tests/fixtures/seven-topic-projections.json)保护资料及补充结果；输出隔离检查保证修改快照不污染原件或后续导出。Node 的 DOM/Canvas 边界验证不等于真实字体、像素或设备验收。
 

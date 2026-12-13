@@ -17,7 +17,7 @@ const {boot}=require('./helpers/browser.cjs');
  run("showRuler('liang-r2')");assert(el('#detailBody').innerHTML.includes('存在异说'));assert(el('#detailBody').innerHTML.includes('<details'));assert(el('#detailBody').innerHTML.includes('前445年'));assert(el('#detailBody').innerHTML.includes('前424年'));
  run("showEvent('e73')");assert(el('#detailBody').innerHTML.includes('前342年'));assert(el('#detailBody').innerHTML.includes('前341年'));
  run("showEvent('e84')");assert(el('#detailBody').innerHTML.includes('前306年'));assert(el('#detailBody').innerHTML.includes('前334年'));
- run("showRuler('cao-r4')");assert(el('#detailBody').innerHTML.includes('尚未核实 / 未收录'));
+ run("showRuler('cao-r4')");assert(el('#detailBody').innerHTML.includes('前760年'));assert(!el('#detailBody').innerHTML.includes('尚未核实 / 未收录'));assert(!el('#detailBody').innerHTML.includes('<span>去世</span>'));
  run("applyCombo('builtin-reform')");assert.equal(run('visibleStates.length'),2);assert.equal(run('[...pinned].length'),0);assert(el('#chart').innerHTML.includes('data-state="liang"'));
  run("togglePin('qin');rowHeights.qin=96;rowHeight=56;fitRows=false;stateOrder=['liang','qin',...stateOrder.filter(id=>!['qin','liang'].includes(id))];render();vp.scrollLeft=x(400)");
  el('#comboName').value='秦魏研究';el('#saveComboForm').onsubmit({preventDefault(){}});assert.equal(run('savedCombos.length'),1);const id=run('savedCombos[0].id');assert(app.store['zhou-comparisons-v3']);

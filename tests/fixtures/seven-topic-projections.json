@@ -1,7 +1,7 @@
 {
   "description": "Original seven-topic projection locks, catalog excluded. Stage A (2026-10-22) updates only Sui/Tang for Tang + Wu Zhou grouping and explicit Wu Zhou display.label; historical fields and all other hashes remain unchanged.",
   "sha256": {
-    "zhou": "6f26c95db782587ffe8784fe6ef370a49655d3995bc335f9f2b6316e5ad5795e",
+    "zhou": "c0e52094faad4f06608f37d2ec86571a4cd7615d68f56c6b1f15cdcfc3386d23",
     "qin-han": "557122b7118a0e395ecf6d3ad5a1708883ddb4cbaefb15ae7c61e9619077987e",
     "three-kingdoms": "a50550130c683f52d017be305fff7bef0c766354046ca516676d4a608e8d5374",
     "wei-jin-nan-bei": "6e1f16fac780908e832502ad976caea30ce56b360764796c1a1bc8c7dd922ba4",

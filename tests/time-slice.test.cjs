@@ -130,6 +130,6 @@ test('Esc从面板与trigger均收起并回trigger；Tab不trap，销毁解绑�
 });
 test('UI原样保留政权中断注、元年前/缺失提示和人物活动措辞，文本不作为HTML',()=>{
  const app=uiSetup();app.ui.update(0);app.ui.toggle(true);
- assert.match(app.container.textContent,/外力中断；该段无连续君主/);assert.match(app.container.textContent,/政权中断/);assert.match(app.container.textContent,/元年未详/);assert.match(app.container.textContent,/当年有活动记载/);assert.match(app.container.textContent,/不由生卒或分散事迹推断/);assert.match(app.container.textContent,/采用纪年/);assert.match(app.container.textContent,/采用口径待复核，不等同于精确纪年/);
+ assert.match(app.container.textContent,/外力中断；该段无连续君主/);assert.match(app.container.textContent,/政权中断/);assert.match(app.container.textContent,/元年未详/);assert.match(app.container.textContent,/当年有活动记载/);assert.match(app.container.textContent,/这里只列出当年有活动记载的人物/);assert.match(app.container.textContent,/采用纪年/);assert.match(app.container.textContent,/采用口径待复核，不等同于精确纪年/);
  app.ui.update(1);assert.match(app.container.textContent,/元年前/);app.ui.close();assert.equal(app.container.hidden,true);app.ui.destroy();
 });

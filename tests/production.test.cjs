@@ -44,7 +44,7 @@ test('正式跨公元承位和元年分别保留；汉末执政不冒充东汉�
  assert.equal(qh.run("historyService.tenure('qh-tenure-han-pingdi').chronology.regnalStart"),0);
  assert.equal(qh.run("historyService.tenure('qin-r35').start"),247);
  assert.equal(qh.run("historyService.tenure('qin-r35').chronology.regnalStart"),246);
-  qh.run("showRuler('qh-tenure-han-pingdi')");assert.match(qh.el('#detailBody').innerHTML,/人物档案/);assert(qh.el('#detailBody').innerHTML.includes(qh.run("historyService.person('qh-person-liu-kan').summary")));
+  qh.run("showRuler('qh-tenure-han-pingdi')");assert.match(qh.el('#detailBody').innerHTML,/人物小传/);assert(qh.el('#detailBody').innerHTML.includes(qh.run("historyService.person('qh-person-liu-kan').summary")));
  const tk=start('three-kingdoms');assert.deepEqual(plain(tk.run("historyService.rulersAt('eastern-han',1-215).map(r=>r.id)")),['qh-tenure-han-xiandi']);
  assert.equal(tk.run("historyService.tenure('tk-tenure-liubei-hanzhong').end"),1-221);
  assert.equal(tk.run("historyService.polity('eastern-han').end"),1-220);

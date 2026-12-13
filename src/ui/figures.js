@@ -116,10 +116,10 @@
             `<button type="button" class="figuresCloseBtn" data-figures-action="close" aria-label="关闭人物画廊">×</button>` +
           `</div>` +
         `</div>` +
-        `<div class="figuresNotice" role="note">★ 精选自跨越多朝周期、身处历史暴风眼、命运极具戏剧张力的非君主代表人物</div>` +
+        `<div class="figuresNotice" role="note">点姓名读小传，点分类在时间线上查看相关人物。</div>` +
         `<div class="figuresFilterBar" role="group" aria-label="人物筛选模式">` +
-          `<button type="button" class="figuresFilterBtn figuresBtnAll${!coreOnly ? ' active' : ''}" data-figures-action="filter-all" aria-pressed="${!coreOnly}">全部本朝人物</button>` +
-          `<button type="button" class="figuresFilterBtn figuresBtnCore${coreOnly ? ' active' : ''}" data-figures-action="filter-core" aria-pressed="${coreOnly}">★ 仅看核心传主</button>` +
+          `<button type="button" class="figuresFilterBtn figuresBtnAll${!coreOnly ? ' active' : ''}" data-figures-action="filter-all" aria-pressed="${!coreOnly}">全部人物</button>` +
+          `<button type="button" class="figuresFilterBtn figuresBtnCore${coreOnly ? ' active' : ''}" data-figures-action="filter-core" aria-pressed="${coreOnly}">★ 只看精选人物</button>` +
         `</div>` +
         cardsHtml;
 

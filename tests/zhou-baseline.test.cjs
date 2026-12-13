@@ -98,6 +98,18 @@ module.exports={observe};
  const test=require('node:test');
  test('周朝固定兼容基线：旧查询、即位/条带、中断复国、秦221、v1详情链接、旧阅读恢复、JSON与图页来源异说',async()=>{
   const fixture=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/zhou-baseline.json'),'utf8'));
+  // Keep the original fixture intact. Only these published passages have a new edition.
+  const copy=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/zhou-reading-copy.json'),'utf8'));
+  assert.equal(copy.shares.length,fixture.expected.shares.length);
+  fixture.expected.shares.forEach((share,i)=>{share.detailText=copy.shares[i];});
+  const previousScope="前841年以前及部分终点存在争议；国家中断与复国分段显示；事件与生平为精选。实际即位、退位、去世与改元须查网站详情。";
+  for(const output of fixture.expected.exports){
+   const lines=output.pages.flatMap(page=>page.lines||[]).filter(line=>line.text===previousScope);
+   assert.equal(lines.length,1);
+   lines[0].text=copy.scopeNote;
+   assert.equal(output.drawn.filter(v=>v===previousScope).length,1);
+   output.drawn[output.drawn.indexOf(previousScope)]=copy.scopeNote;
+  }
   const actual=await observe(fixture.inputs);
   for(const key of Object.keys(fixture.expected))assert.deepEqual(knownFields(actual[key],fixture.expected[key]),fixture.expected[key],key+' differs from pre-rebuild Zhou baseline');
  });

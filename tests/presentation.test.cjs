@@ -21,7 +21,7 @@ for(const width of [1200,390]){
   const caoTag=html.match(/<button[^>]*data-id="tk-tenure-caocao-foundation"[^>]*>/)?.[0],accessible=caoTag?.match(/aria-label="([^"]*)"/)?.[1];
    assert(accessible?.includes(app.run("historyService.tenure('tk-tenure-caocao-foundation').name")),'full historical title remains in accessible name');assert(accessible.startsWith('曹操'),'voice-control name starts with the visible short label');
   app.run("density='full';px=24;render()");assert(app.el('#chart').innerHTML.includes('class="rulerYears'));
-  for(const id of ['tk-tenure-liubei-hanzhong','tk-tenure-liu-bei']){app.action('ruler',id);assert.equal(app.run('navigation.key'),'ruler:'+id);assert(app.el('#detailBody').innerHTML.includes(app.run(`historyService.tenure('${id}').name`)));assert(app.el('#detailBody').innerHTML.includes('简要生平'));}
+  for(const id of ['tk-tenure-liubei-hanzhong','tk-tenure-liu-bei']){app.action('ruler',id);assert.equal(app.run('navigation.key'),'ruler:'+id);assert(app.el('#detailBody').innerHTML.includes(app.run(`historyService.tenure('${id}').name`)));assert(app.el('#detailBody').innerHTML.includes('readerLead'));}
   app.run("updateSearch('刘备')");assert(app.run("searchMatches().filter(h=>h.entry.type==='ruler'&&h.entry.data.personId===historyService.tenure('tk-tenure-liu-bei').personId).length")>=2);
  });
 }

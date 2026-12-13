@@ -34,12 +34,27 @@ const densityLevel=()=>appState.layout.density==='overview'?'overview':appState.
 const activeEvent=()=>D.events.find(e=>e.id===appState.session.activeEventId);
 const certaintyLabel={certain:'较确定',inferred:'推定',disputed:'存在异说'};
 const certaintyShort={certain:'定',inferred:'推',disputed:'异'};
-function certaintyBadge(d,short=false){const level=d?.level||'inferred';return '<span class="certainty '+level+'" title="'+escapeHTML(d?.reason||'尚待校勘')+'">'+(short?certaintyShort[level]:certaintyLabel[level])+'</span>';}
-function datingDetails(d){return '<div class="datingBlock">'+certaintyBadge(d)+'<p class="notice">'+escapeHTML(d?.reason||'纪年依据尚待补充')+'</p><p class="notice">'+({legacy:'沿用资料：尚未逐条复核。',partial:'部分校核：差异已列明，仍有待考事项。',reviewed:isZhouTopic?'本条纪年及所列依据已核对；不代表相关生平已全部核实。':'用户提供的资料标记为已核对；本次导入仅做结构与引用校验，未联网核验史实。'}[d?.reviewStatus]||'校核状态待补充。')+'</p>'+(d?.alternatives?.length?'<details class="dateOpinions"><summary>展开不同纪年与口径 · '+d.alternatives.length+'项</summary>'+d.alternatives.map(a=>'<article><b>'+escapeHTML(a.label)+(Zhou.Time.isYear(a.year)?' · '+fmt(a.year):'')+'</b><p>'+escapeHTML(a.explanation)+'</p>'+links(a.sources||[])+'</article>').join('')+'</details>':'')+'</div>';}
-function chronologyDetails(r){const c=r.chronology||{};return '<div class="chronologyGrid">'+[['实际即位 / 承位',c.accession],[isZhouTopic?'元年 / 图示起点':'元年（可晚于承位）',c.regnalStart??r.start],['退位 / 传位',c.abdication],['去世',c.death]].map(([name,year])=>'<div><span>'+name+'</span><strong>'+(Zhou.Time.isYear(year)?fmt(year):'尚未核实 / 未收录')+'</strong></div>').join('')+'</div><p>图示终点：'+fmt(r.end)+' · '+escapeHTML(c.endKind||'具体性质待核实')+'</p>'+(c.changes||[]).map(m=>'<p>'+fmt(m.year)+' · '+escapeHTML(m.label)+'</p>').join('')+(c.note?'<p class="notice">'+escapeHTML(c.note)+'</p>':'')+'<p class="notice">元年是所采用年表的纪年起点；空缺日期不会由图示区间自动推算。去世日期可在本图范围之外。</p>'+links(c.sources||[]);}
+const readerText=Zhou.Branding.readerText;
+const prose=(text,style='')=>readerText(text)?'<p class="'+style+'">'+escapeHTML(readerText(text))+'</p>':'';
+function certaintyBadge(d,short=false){
+ const level=d?.level||'inferred';
+ return '<span class="certainty '+level+'" title="'+escapeHTML(readerText(d?.reason)||certaintyLabel[level])+'">'+(short?certaintyShort[level]:certaintyLabel[level])+'</span>';
+}
+function datingDetails(d){
+ const review={legacy:'沿用原表',partial:'部分校核',reviewed:'纪年已核对'}[d?.reviewStatus];
+ return '<div class="datingBlock">'+(review?'<small>'+review+'</small>':'')+prose(d?.reason)+links(d?.sources)+'</div>';
+}
+function chronologyDetails(r){
+ const c=r.chronology||{};
+ const dates=[['即位',c.accession],['元年',c.regnalStart],['退位',c.abdication],['去世',c.death]]
+  .filter(([,year])=>Zhou.Time.isYear(year)).map(([name,year])=>'<div><span>'+name+'</span><strong>'+fmt(year)+'</strong></div>').join('');
+ const ending=c.endKind&&!/具体性质待核实/.test(c.endKind)?fmt(r.end)+' · '+c.endKind:'';
+ return (dates?'<div class="chronologyGrid">'+dates+'</div>':'')+
+  (c.changes||[]).map(m=>prose(fmt(m.year)+' · '+m.label)).join('')+prose(ending)+prose(c.note,'notice')+links(c.sources);
+}
 const rulerComparisonStart=historyService.comparisonStart;
 const rulersAt=historyService.rulersAt;
-function participantCard(p){return '<article class="ministerCard eventPerson"><h5>'+personButton(p.id,p.name)+' <span>'+escapeHTML(byId(p.state)?.name||'')+'</span></h5><p class="relation">'+escapeHTML(p.relation)+'</p>'+(p.affiliationNote?'<p class="notice">'+escapeHTML(p.affiliationNote)+'</p>':'')+'<p>'+escapeHTML(p.summary)+'</p>'+links(p.sources||[])+'</article>';}
+function participantCard(p){return '<article class="ministerCard eventPerson"><h5>'+personButton(p.id,p.name)+' <span>'+escapeHTML(byId(p.state)?.name||'')+'</span></h5><p class="relation">'+escapeHTML(p.relation)+'</p>'+(p.affiliationNote?'<p class="notice">'+escapeHTML(p.affiliationNote)+'</p>':'')+'<p>'+escapeHTML(readerText(p.summary))+'</p>'+links(p.sources||[])+'</article>';}
 function buildSearchIndex(){return searchService.index;}
 let searchResultCache=null;
 function searchMatches(q=appState.search.query){

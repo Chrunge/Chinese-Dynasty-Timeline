@@ -110,28 +110,44 @@
 (function(Zhou){
  'use strict';
  const entries={
-  'xia-shang':{logoChar:'商',title:'夏商周初 · 中国朝代时间线',subtitle:'夏后氏 · 殷商 · 岐周',slogan:'大道之行，家天下始；汤武革命，礼乐初兴。'},
-  zhou:{logoChar:'周',title:'周代列国 · 中国朝代时间线',subtitle:'西周 · 春秋 · 战国',slogan:'同一时刻，列国之间。'},
-  'qin-han':{logoChar:'汉',title:'秦汉帝国 · 中国朝代时间线',subtitle:'秦朝 · 西汉 · 新朝 · 东汉',slogan:'六合同风，九州共贯；书同文，车同轨。'},
-  'three-kingdoms':{logoChar:'三',title:'三国鼎立 · 中国朝代时间线',subtitle:'曹魏 · 蜀汉 · 孙吴',slogan:'汉末分崩，天下三分；一时多少豪杰。'},
-  'wei-jin-nan-bei':{logoChar:'晋',title:'魏晋南北朝 · 中国朝代时间线',subtitle:'两晋 · 十六国 · 南北朝',slogan:'衣冠南渡，五胡云扰；南北对峙，终归隋统。'},
-  'sui-tang':{logoChar:'唐',title:'隋唐盛世 · 中国朝代时间线',subtitle:'隋朝 · 唐朝（含武周）',slogan:'九天阊阖开宫殿，万国衣冠拜冕旒。'},
-  'five-dynasties':{logoChar:'五',title:'五代十国 · 中国朝代时间线',subtitle:'梁唐晋汉周 · 十国割据',slogan:'中原五姓更迭，十国保境安民。'},
-  'liao-jin-song':{logoChar:'宋',title:'宋辽金夏 · 中国朝代时间线',subtitle:'北宋 · 南宋 · 辽 · 金 · 西夏',slogan:'两宋文治与辽金夏多极并立，盟战三百年。'},
-  yuan:{logoChar:'元',title:'蒙元帝国 · 中国朝代时间线',subtitle:'大蒙古国 · 元朝 · 宋金交替',slogan:'朔漠崛起，混一南北；行省立制，四海测验。'},
-  ming:{logoChar:'明',title:'大明王朝 · 中国朝代时间线',subtitle:'明朝 · 后金兴起',slogan:'驱逐胡元，永乐盛世；天子守国门，君王死社稷。'},
-  qing:{logoChar:'清',title:'大清帝国 · 中国朝代时间线',subtitle:'后金 · 清朝 · 近代转型',slogan:'康乾盛世奠定版图，晚清百年开启近代转型。'}
+  'xia-shang':{logoChar:'商',title:'夏商周初 · 中国朝代时间线',subtitle:'夏后氏 · 殷商 · 岐周',slogan:'商王把都城迁到殷以后',intro:'从盘庚迁殷、武丁与妇好，到牧野之战，看商与周的势力如何消长。',scope:'夏商早期的年代多靠推算。卷中并列传世文献与不同年代方案，商代世系还可参照甲骨卜辞。'},
+  zhou:{logoChar:'周',title:'周代列国 · 中国朝代时间线',subtitle:'西周 · 春秋 · 战国',slogan:'平王东迁，诸侯走向前台',intro:'从洛邑的周王室望向齐、晋、秦、楚，看会盟、变法与兼并如何改变列国的版图。',scope:'西周、春秋、战国共列十八个政权。前841年以前的纪年多为推算，周王室止于前256年，时间线可延伸到秦统一。'},
+  'qin-han':{logoChar:'汉',title:'秦汉帝国 · 中国朝代时间线',subtitle:'秦朝 · 西汉 · 新朝 · 东汉',slogan:'秦汉之际，谁在争天下',intro:'从秦王政继位到汉献帝禅位，沿楚汉之争、王莽改制与光武中兴，读帝国的分合。',scope:'这一卷跨过公元前后。公元前1年之后就是公元1年。秦的世系向前追溯到非子，方便与周代列国对读。'},
+  'three-kingdoms':{logoChar:'三',title:'三国鼎立 · 中国朝代时间线',subtitle:'曹魏 · 蜀汉 · 孙吴',slogan:'从汉末群雄到三国鼎立',intro:'官渡之战后，北方渐归曹操。八年后，赤壁一战又改变了长江两岸的形势。',scope:'从董卓入京读到西晋灭吴。曹操在东汉执政，曹丕称帝后才进入曹魏的帝系。'},
+  'wei-jin-nan-bei':{logoChar:'晋',title:'魏晋南北朝 · 中国朝代时间线',subtitle:'两晋 · 十六国 · 南北朝',slogan:'一条长江，南北两部年表',intro:'西晋覆亡后，司马睿在建康立足。向北看，十六国相继兴亡，北魏又统一了北方。',scope:'两晋、十六国和南北朝并列。展开各行可看同时存在的政权，起讫从西晋建立到隋灭陈。'},
+  'sui-tang':{logoChar:'唐',title:'隋唐盛世 · 中国朝代时间线',subtitle:'隋朝 · 唐朝（含武周）',slogan:'从长安到洛阳',intro:'隋结束南北分立，唐承隋制。沿着两京的兴衰，读武周代唐、安史之乱与晚唐藩镇。',scope:'从杨坚建隋到朱温代唐。武则天称帝的十五年单列为武周，与前后的唐朝接在同一行。'},
+  'five-dynasties':{logoChar:'五',title:'五代十国 · 中国朝代时间线',subtitle:'梁唐晋汉周 · 十国割据',slogan:'中原五代更替，南北诸国并立',intro:'开封、洛阳几度易主的时候，江南的吴与南唐、两浙的吴越，各自走过了怎样的岁月？',scope:'中原的梁、唐、晋、汉、周按先后相接。展开各地政权，可与北宋建立及其后统一中原、江南的过程对照。'},
+  'liao-jin-song':{logoChar:'宋',title:'宋辽金夏 · 中国朝代时间线',subtitle:'北宋 · 南宋 · 辽 · 金 · 西夏',slogan:'盟约与战事之间的宋、辽、金',intro:'从澶渊之盟到靖康之变，对照两宋、辽、金与西夏，看各国边界和都城的变迁。',scope:'北宋和南宋接续排列，辽、金、西夏各列一行。选择同一年，可对照各国君主和当年的大事。'},
+  yuan:{logoChar:'元',title:'蒙元帝国 · 中国朝代时间线',subtitle:'大蒙古国 · 元朝 · 宋金交替',slogan:'从草原上的汗廷到大都',intro:'蒙古诸汗相继西征。忽必烈定国号为元后，南宋又延续了八年。',scope:'从铁木真称成吉思汗到明军进入大都。蒙古与元的世系连续排列，可同金、南宋和明初对照。'},
+  ming:{logoChar:'明',title:'大明王朝 · 中国朝代时间线',subtitle:'明朝 · 后金兴起',slogan:'明朝的两座京城',intro:'朱元璋在南京称帝，朱棣迁都北京。两个多世纪后，北京失守，南明诸政权相继而起。',scope:'明英宗两次在位，正统与天顺分列。明末还可对照后金、大顺、南明与延续到1683年的明郑。'},
+  qing:{logoChar:'清',title:'大清帝国 · 中国朝代时间线',subtitle:'后金 · 清朝 · 近代转型',slogan:'从后金兴起到清帝退位',intro:'从关外起兵、入关定都，到晚清变法与辛亥革命，沿清朝帝系读近三百年的变局。',scope:'后金与清接续排列。前段可与明末诸政权对照，末段延伸到1912年清帝退位。'}
  };
  const text=(value,max)=>typeof value==='string'&&value.trim()&&Array.from(value.trim()).length<=max?value.trim():null;
  function resolve(data={},topicId=data.datasetId||data.timeline?.topic){
-  const fallback=entries[topicId]||{logoChar:'史',title:'中国朝代时间线',subtitle:'政权 · 人物 · 事件',slogan:'同一时刻，政权之间。'};
+  const fallback=entries[topicId]||{logoChar:'史',title:'中国朝代时间线',subtitle:'政权 · 人物 · 事件',slogan:'历代兴替'};
   const metadata=data.metadata||{},custom=metadata.branding||metadata.presentation||{};
   const read=(key,max)=>text(custom[key],max)||text(metadata[key],max)||fallback[key];
-  const intro=text(custom.intro,99)||text(metadata.intro,99)||'沿共同年代对照政权兴替，点击君主、人物与事件阅读生平和史源；纪年异说可在详情中展开核对。';
-  return {logoChar:read('logoChar',1),title:text(custom.title,32)||text(metadata.shortTitle,32)||fallback.title,subtitle:read('subtitle',60),slogan:read('slogan',80),intro,statusLabel:'ⓘ 资料状态：原典与年表整理 · 异说可展开核对'};
+  const intro=read('intro',99)||'选一个年份，上下对照各地的君主和大事。';
+  return {logoChar:read('logoChar',1),title:text(custom.title,32)||text(metadata.shortTitle,32)||fallback.title,subtitle:read('subtitle',60),slogan:read('slogan',80),intro,scope:fallback.scope||intro,statusLabel:'读图与史源'};
  }
  const topicName=topic=>topic?.id==='liao-jin-song'?'宋辽金':topic?.name||topic?.id||'';
- Zhou.Branding=Object.freeze({resolve,topicName});
+
+ // Remove import annotations only at the reading boundary. Keep the source records intact.
+ function readerText(value){
+  const text=String(value??'').trim();
+  if(text==='所采用年表的年份定位较稳定；“较确定”不表示人物生平与结局已全部核实。')return '';
+  if(text==='采用约年、传统推定或年表拟定值，不能据此认定确切日期。')return '年份为推算值。';
+  return text.replace(/(?:复用[^。；，\s]{1,18}库[^。；，\s]{0,8}|跨期共用)(?:政权|人物|在位|任期)ID（[^）]*）[。；，]?/g,'')
+   .replace(/[；，]与[^。；，]+任期连接同一人物ID(?:（[^）]+）)?/g,'')
+   .replace(/，与《[^》]+》专题库(?:共享同一政权实体|在公元220年无缝衔接)/g,'')
+   .replace(/，下接周代列国库（[^）]+）|；前1046—前256年完整三十七王谱系无缝接续周代库（atlas\.json）/g,'')
+   .replace(/（在位任期复用周代库 zhou-r0）/g,'')
+   .replace(/（完整任期至1294年见 yuan\.json）/g,'（在位至1294年）')
+   .replace(/（(?:北元任期接续|完整洪武帝任期见) ming\.json）/g,'')
+   .replace(/，?完整[^。，）]*?([a-z-]+)\.json/g,'')
+   .replace(/^跨期政权（(.*)）$/,'$1').trim();
+ }
+ Zhou.Branding=Object.freeze({resolve,topicName,readerText});
 })(globalThis.Zhou ||= {});
 
 // ---- src/core/figures.js ----
@@ -141,27 +157,27 @@
   const MOTIF_CATEGORIES = Object.freeze([
     {
       key: '铁血变法与破局者',
-      name: '铁血变法与破局者',
+      name: '变法与治国',
       icon: '🔥',
-      intro: '身处秩序困局，以铁腕法令革弊破局。'
+      intro: '他们怎样改动旧制度，又遇到了哪些阻力？'
     },
     {
       key: '文人挂帅与定鼎孤臣',
-      name: '文人挂帅与定鼎孤臣',
+      name: '将相与战事',
       icon: '⚔️',
-      intro: '危难之际执掌枢机或挂帅三军，力挽狂澜。'
+      intro: '从朝堂到战场，看文臣武将如何应对危局。'
     },
     {
       key: '时代风暴中的文史巨擘',
-      name: '时代风暴中的文史与科学巨擘',
+      name: '文史与科学',
       icon: '📜',
-      intro: '在乱世贬谪或实学探索中铸就文化与科学巅峰。'
+      intro: '读他们留下的著作，也看他们生活的时代。'
     },
     {
       key: '绝境逆旅与隐忍权谋者',
-      name: '绝境逆旅与隐忍权谋者',
+      name: '进退与抉择',
       icon: '♟️',
-      intro: '历经多朝更迭与权力漩涡，隐忍谋国或全身存民。'
+      intro: '朝代更替、政局动荡时，他们如何选择去留？'
     }
   ]);
 
@@ -1443,7 +1459,7 @@ function normalizeCombo(c){
   listen(nav,'keydown',e=>{const index=links.indexOf(doc.activeElement);if(index<0)return;let next;if(e.key==='ArrowRight')next=Math.min(links.length-1,index+1);else if(e.key==='ArrowLeft')next=Math.max(0,index-1);else if(e.key==='Home')next=0;else if(e.key==='End')next=links.length-1;else return;e.preventDefault();links[next].focus({preventScroll:true});links[next].scrollIntoView({block:'nearest',inline:'nearest'});});
   const steps=[
    {target:'.zooms',title:'1 / 3 · 拖动与缩放时间轴',text:'用＋、−调整时间跨度，用“全景”查看整个专题。触屏可单指拖动、双指缩放；鼠标可拖动空白画布。'},
-   {target:'#viewport',title:'2 / 3 · 点击条带阅读史源',text:'点击君主或事件阅读详情，也可从“重点人物”进入本专题画廊。空白表示尚未收录，不代表没有历史。'},
+   {target:'#viewport',title:'2 / 3 · 读人物与事件',text:'点君主看生平，点事件看始末。想跟着一个人读下去，可以打开“人物”。'},
    {target:'.cursorHandle',title:'3 / 3 · 移动同年参考线',text:'拖动金色年份手柄，或点击工具栏年份输入定位。键盘左右键逐年调整；更多工具统一收纳在“视图设置”。'}
   ];let step=0,highlight=null;
   function clear(){if(highlight){highlight.classList.remove('onboardingTarget');highlight.removeAttribute('aria-describedby');highlight=null;}}
@@ -1570,7 +1586,7 @@ function normalizeCombo(c){
     title.textContent='同年对照';node('p','请选择有效的参考年份。',content);
    }else{
     const slice=model.at(year);title.textContent=slice.label+' · 同年对照';
-    node('p','显示当前专题全部存续政权，不受时间轴勾选项影响。元年据明确的采用纪年计算；同年在位不等于参与当年事件。',content).className='timeSliceNote';
+    node('p','列出本专题当年的全部政权，包括时间线上未勾选的政权。',content).className='timeSliceNote';
     const states=group('存续政权（'+slice.states.length+'）',content);
     if(!slice.states.length)node('p','资料中未记录当年存续的政权。',states);
     const stateList=node('ul',undefined,states);
@@ -1578,10 +1594,10 @@ function normalizeCombo(c){
      const item=node('li',undefined,stateList);item.className='timeSliceState';item.setAttribute('data-slice-state',row.state.id);
      button('country:'+row.state.id,row.state.name,item,next);
      if(row.interruption){
-      node('p','政权中断 · 不列连续在位君主',item).className='timeSliceInterruption';
+      node('p','政权中断',item).className='timeSliceInterruption';
       const note=row.interruption.reason||row.interruption.note||row.interruption.label;
       if(note)node('p',note,item);
-     }else if(!row.rulers.length)node('p','当年君主未详（不据空缺补推）。',item);
+     }else if(!row.rulers.length)node('p','当年君主未详。',item);
      else{
       if(row.rulers.length>1)node('p','当年有多位任期记录（并立或同年交替，详见各任期）。',item).className='timeSliceNote';
       const rulers=node('ul',undefined,item);
@@ -1589,7 +1605,7 @@ function normalizeCombo(c){
        const ruler=node('li',undefined,rulers);
        button('ruler:'+entry.ruler.id,entry.ruler.name,ruler,next);
        node('span',(entry.ruler.role?' · '+entry.ruler.role:'')+' · 采用纪年：'+entry.regnal.label,ruler);
-        if(entry.ruler.approx||entry.ruler.dating?.level==='inferred'||entry.ruler.dating?.level==='disputed')node('p',entry.ruler.dating?.reason||'该任期含约年、推定或异说，年次依采用口径计算，详见任期说明。',ruler).className='timeSliceNote';
+        if(entry.ruler.approx||entry.ruler.dating?.level==='inferred'||entry.ruler.dating?.level==='disputed')node('p',(Zhou.Branding?.readerText??(text=>text))(entry.ruler.dating?.reason)||'纪年有待考证。',ruler).className='timeSliceNote';
       }
      }
     }
@@ -1597,7 +1613,7 @@ function normalizeCombo(c){
     if(!slice.events.length)node('p','无当年事件记录。',events);
     else{const list=node('ul',undefined,events);for(const event of slice.events){const item=node('li',undefined,list);button('event:'+event.id,event.title||event.name||event.id,item,next);}}
     const people=group('人物活动记载（'+slice.people.length+'）',content);
-    node('p','仅列明确系于当年的活动记录；不由生卒或分散事迹推断连续活跃期，也不表示该年所有在世人物。',people).className='timeSliceNote';
+    node('p','这里只列出当年有活动记载的人物。',people).className='timeSliceNote';
     if(!slice.people.length)node('p','无明确系于当年的人物活动记录。',people);
     else{
      const list=node('ul',undefined,people);
@@ -2167,10 +2183,10 @@ function normalizeCombo(c){
             `<button type="button" class="figuresCloseBtn" data-figures-action="close" aria-label="关闭人物画廊">×</button>` +
           `</div>` +
         `</div>` +
-        `<div class="figuresNotice" role="note">★ 精选自跨越多朝周期、身处历史暴风眼、命运极具戏剧张力的非君主代表人物</div>` +
+        `<div class="figuresNotice" role="note">点姓名读小传，点分类在时间线上查看相关人物。</div>` +
         `<div class="figuresFilterBar" role="group" aria-label="人物筛选模式">` +
-          `<button type="button" class="figuresFilterBtn figuresBtnAll${!coreOnly ? ' active' : ''}" data-figures-action="filter-all" aria-pressed="${!coreOnly}">全部本朝人物</button>` +
-          `<button type="button" class="figuresFilterBtn figuresBtnCore${coreOnly ? ' active' : ''}" data-figures-action="filter-core" aria-pressed="${coreOnly}">★ 仅看核心传主</button>` +
+          `<button type="button" class="figuresFilterBtn figuresBtnAll${!coreOnly ? ' active' : ''}" data-figures-action="filter-all" aria-pressed="${!coreOnly}">全部人物</button>` +
+          `<button type="button" class="figuresFilterBtn figuresBtnCore${coreOnly ? ' active' : ''}" data-figures-action="filter-core" aria-pressed="${coreOnly}">★ 只看精选人物</button>` +
         `</div>` +
         cardsHtml;
 
@@ -2374,12 +2390,27 @@ const densityLevel=()=>appState.layout.density==='overview'?'overview':appState.
 const activeEvent=()=>D.events.find(e=>e.id===appState.session.activeEventId);
 const certaintyLabel={certain:'较确定',inferred:'推定',disputed:'存在异说'};
 const certaintyShort={certain:'定',inferred:'推',disputed:'异'};
-function certaintyBadge(d,short=false){const level=d?.level||'inferred';return '<span class="certainty '+level+'" title="'+escapeHTML(d?.reason||'尚待校勘')+'">'+(short?certaintyShort[level]:certaintyLabel[level])+'</span>';}
-function datingDetails(d){return '<div class="datingBlock">'+certaintyBadge(d)+'<p class="notice">'+escapeHTML(d?.reason||'纪年依据尚待补充')+'</p><p class="notice">'+({legacy:'沿用资料：尚未逐条复核。',partial:'部分校核：差异已列明，仍有待考事项。',reviewed:isZhouTopic?'本条纪年及所列依据已核对；不代表相关生平已全部核实。':'用户提供的资料标记为已核对；本次导入仅做结构与引用校验，未联网核验史实。'}[d?.reviewStatus]||'校核状态待补充。')+'</p>'+(d?.alternatives?.length?'<details class="dateOpinions"><summary>展开不同纪年与口径 · '+d.alternatives.length+'项</summary>'+d.alternatives.map(a=>'<article><b>'+escapeHTML(a.label)+(Zhou.Time.isYear(a.year)?' · '+fmt(a.year):'')+'</b><p>'+escapeHTML(a.explanation)+'</p>'+links(a.sources||[])+'</article>').join('')+'</details>':'')+'</div>';}
-function chronologyDetails(r){const c=r.chronology||{};return '<div class="chronologyGrid">'+[['实际即位 / 承位',c.accession],[isZhouTopic?'元年 / 图示起点':'元年（可晚于承位）',c.regnalStart??r.start],['退位 / 传位',c.abdication],['去世',c.death]].map(([name,year])=>'<div><span>'+name+'</span><strong>'+(Zhou.Time.isYear(year)?fmt(year):'尚未核实 / 未收录')+'</strong></div>').join('')+'</div><p>图示终点：'+fmt(r.end)+' · '+escapeHTML(c.endKind||'具体性质待核实')+'</p>'+(c.changes||[]).map(m=>'<p>'+fmt(m.year)+' · '+escapeHTML(m.label)+'</p>').join('')+(c.note?'<p class="notice">'+escapeHTML(c.note)+'</p>':'')+'<p class="notice">元年是所采用年表的纪年起点；空缺日期不会由图示区间自动推算。去世日期可在本图范围之外。</p>'+links(c.sources||[]);}
+const readerText=Zhou.Branding.readerText;
+const prose=(text,style='')=>readerText(text)?'<p class="'+style+'">'+escapeHTML(readerText(text))+'</p>':'';
+function certaintyBadge(d,short=false){
+ const level=d?.level||'inferred';
+ return '<span class="certainty '+level+'" title="'+escapeHTML(readerText(d?.reason)||certaintyLabel[level])+'">'+(short?certaintyShort[level]:certaintyLabel[level])+'</span>';
+}
+function datingDetails(d){
+ const review={legacy:'沿用原表',partial:'部分校核',reviewed:'纪年已核对'}[d?.reviewStatus];
+ return '<div class="datingBlock">'+(review?'<small>'+review+'</small>':'')+prose(d?.reason)+links(d?.sources)+'</div>';
+}
+function chronologyDetails(r){
+ const c=r.chronology||{};
+ const dates=[['即位',c.accession],['元年',c.regnalStart],['退位',c.abdication],['去世',c.death]]
+  .filter(([,year])=>Zhou.Time.isYear(year)).map(([name,year])=>'<div><span>'+name+'</span><strong>'+fmt(year)+'</strong></div>').join('');
+ const ending=c.endKind&&!/具体性质待核实/.test(c.endKind)?fmt(r.end)+' · '+c.endKind:'';
+ return (dates?'<div class="chronologyGrid">'+dates+'</div>':'')+
+  (c.changes||[]).map(m=>prose(fmt(m.year)+' · '+m.label)).join('')+prose(ending)+prose(c.note,'notice')+links(c.sources);
+}
 const rulerComparisonStart=historyService.comparisonStart;
 const rulersAt=historyService.rulersAt;
-function participantCard(p){return '<article class="ministerCard eventPerson"><h5>'+personButton(p.id,p.name)+' <span>'+escapeHTML(byId(p.state)?.name||'')+'</span></h5><p class="relation">'+escapeHTML(p.relation)+'</p>'+(p.affiliationNote?'<p class="notice">'+escapeHTML(p.affiliationNote)+'</p>':'')+'<p>'+escapeHTML(p.summary)+'</p>'+links(p.sources||[])+'</article>';}
+function participantCard(p){return '<article class="ministerCard eventPerson"><h5>'+personButton(p.id,p.name)+' <span>'+escapeHTML(byId(p.state)?.name||'')+'</span></h5><p class="relation">'+escapeHTML(p.relation)+'</p>'+(p.affiliationNote?'<p class="notice">'+escapeHTML(p.affiliationNote)+'</p>':'')+'<p>'+escapeHTML(readerText(p.summary))+'</p>'+links(p.sources||[])+'</article>';}
 function buildSearchIndex(){return searchService.index;}
 let searchResultCache=null;
 function searchMatches(q=appState.search.query){
@@ -2390,7 +2421,7 @@ function searchMatches(q=appState.search.query){
 
 // ---- src/ui/search-details.js ----
 function resultMeta(entry){const states=entry.states.map(id=>byId(id).name).join('、');return [states,entry.undated?'在位起讫待考':entry.type==='ruler'?range(entry.year,entry.until,entry.data.approx):entry.type==='event'?range(entry.year,entry.until??entry.year,entry.data.approx):entry.type==='person'?entry.data.role:'国家世系与事件'].filter(Boolean).join(' · ');}
-function searchExcerpt(text){const value=String(text||''),offsets=[];let normalized='';for(let i=0;i<value.length;){const char=String.fromCodePoint(value.codePointAt(i)),part=normalizeSearch(char);normalized+=part;for(let k=0;k<part.length;k++)offsets.push(i);i+=char.length;}const at=normalized.indexOf(normalizeSearch(appState.search.query)),start=Math.max(0,(offsets[at]||0)-35),stop=Math.min(value.length,start+140);return (start?'…':'')+value.slice(start,stop)+(stop<value.length?'…':'');}
+function searchExcerpt(text){const value=readerText(text),offsets=[];let normalized='';for(let i=0;i<value.length;){const char=String.fromCodePoint(value.codePointAt(i)),part=normalizeSearch(char);normalized+=part;for(let k=0;k<part.length;k++)offsets.push(i);i+=char.length;}const at=normalized.indexOf(normalizeSearch(appState.search.query)),start=Math.max(0,(offsets[at]||0)-35),stop=Math.min(value.length,start+140);return (start?'…':'')+value.slice(start,stop)+(stop<value.length?'…':'');}
 function renderSearchResults(){
  const panel=$('#searchPanel');panel.hidden=!appState.search.query;if(!appState.search.query){$('#searchResults').innerHTML='';$('#searchCount').textContent='';return;}
  const hits=searchMatches(),labels={country:'国家',ruler:'君主',person:'人物',event:'事件'};$('#searchCount').textContent='找到 '+hits.length+' 项'+(appState.search.searchScope==='selected'?' · 当前国家':' · 全站');
@@ -2402,112 +2433,69 @@ function updateSearch(text){appState.search.query=text.trim();appState.search.se
 function scrollToSearchState(id){const layout=appState.session.rowLayouts.get(id);if(!layout||layout.pinned)return;const pinnedRows=(appState.session.visibleRows||[]).filter(r=>r.pinned),pinHeight=pinnedRows.reduce((n,r)=>n+(appState.session.rowLayouts.get(r.members[0].id)?.height||0),0);vp.scrollTop=Math.max(0,layout.offset-pinHeight);}
 function personButton(value,label){const entry=searchIndex.find(e=>e.key===normalizeDetailKey('person:'+value));label??=entry?.data.name||value;return entry?'<button class="personLink" data-action="person" data-id="'+escapeHTML(entry.data.id)+'">'+escapeHTML(label)+'</button>':escapeHTML(label);}
 function showSearchPerson(entry){showPerson(entry.data.id);}
-function renderBiographyReader(p,entry,events){
- const bp=p.biographyPlan;
- const goldBadge=bp.characterTag?'<span class="bioBadge goldBadge">'+escapeHTML(bp.characterTag)+'</span>':'';
- const motifBadge=bp.motifCategory?'<span class="bioBadge motifBadge">'+escapeHTML(bp.motifCategory)+'</span>':'';
- const tierBadge=bp.selectionTier?'<span class="bioBadge tierBadge">'+escapeHTML(bp.selectionTier)+'</span>':(bp.isCore26?'<span class="bioBadge tierBadge">核心入选人物（26人精选版）</span>':'<span class="bioBadge tierBadge">扩展人物矩阵</span>');
- const volumeBadge=bp.volume?'<span class="bioBadge volumeBadge">'+escapeHTML(bp.volume)+'</span>':'';
- const lifespan=bp.lifespan?'<div class="bioLifespan"><span class="bioMetaLabel">生卒享年：</span>'+escapeHTML(bp.lifespan)+'</div>':'';
-
- let monarchChain='';
- if(Array.isArray(p.servedMonarchs)&&p.servedMonarchs.length){
-  const list=p.servedMonarchs.map(m=>{
-   const kindLabel=m.kind==='associated'?'核心辅政':m.kind==='service'?'出仕':'交涉';
-   return '<button type="button" class="monarchBadge" data-action="focusRuler" data-id="'+escapeHTML(m.tenureId)+'" title="'+escapeHTML(m.description||m.monarchName)+'">'+
-    '<span class="monarchKind">'+escapeHTML(kindLabel)+'</span>'+
-    '<span class="monarchName">'+escapeHTML(m.monarchName)+'</span>'+
-    '</button>';
-  }).join('');
-  monarchChain='<div class="bioMonarchChain"><span class="bioMetaLabel">历仕君主：</span><div class="monarchList">'+list+'</div></div>';
- }
-
- const origin=p.origin?'<p class="notice">出身：'+escapeHTML(p.origin)+'</p>':'';
-
- const heraldry='<div class="bioHeraldry">'+
-  '<h3 class="detailTitle bioName">'+escapeHTML(p.name)+'</h3>'+
-  '<div class="bioRole">'+escapeHTML(p.role||'传记代表人物')+'</div>'+
-  '<div class="bioBadges">'+goldBadge+motifBadge+tierBadge+volumeBadge+'</div>'+
-  lifespan+
-  origin+
-  monarchChain+
-  '</div>';
-
- const quoteCard='<div class="bioQuoteCard">'+
-  '<div class="bioQuoteSection"><h5>【核心戏剧冲突与历史高潮】</h5><p>'+escapeHTML(bp.coreHighlights||'')+'</p></div>'+
-  '<div class="bioQuoteSection"><h5>【历仕帝王与跨政权轨迹】</h5><p>'+escapeHTML(bp.crossRegimeSpan||'')+'</p></div>'+
-  (bp.suggestedLength?'<div class="bioQuoteSection"><h5>【立传规划与篇幅】</h5><p>'+escapeHTML(bp.suggestedLength)+(bp.volume?' · '+escapeHTML(bp.volume):'')+'</p></div>':'')+
-  '<div class="bioQuoteSection"><h5>【传主小传纪略】</h5><p>'+escapeHTML(p.summary||'')+'</p></div>'+
-  '</div>';
-
- const chapters=Array.isArray(bp.chapters)?bp.chapters:[];
- const chapterCards=chapters.map(ch=>{
-  const rawYear=typeof ch.year==='object'?Zhou.Time.encode(ch.year):ch.year;
-  const local=byId(ch.polityId)&&(!ch.polityDatasetId||ch.polityDatasetId===(D.datasetId||D.timeline?.topic)),canLocate=local&&Zhou.Time.isYear(rawYear)&&rawYear<=timelineBounds.start&&rawYear>=timelineBounds.end;
-  const polity=byId(ch.polityId)||{name:(Zhou.Branding.topicName(D.catalog?.find(t=>t.id===ch.polityDatasetId))||'其他专题')+'专题背景'};
-  return '<article class="bioChapterCard'+(canLocate?'':' narrativeOnly')+'"'+(canLocate?' data-action="bioChapter" data-id="'+rawYear+':'+escapeHTML(ch.polityId)+':'+ch.chapterNo+'" data-year="'+rawYear+'" data-polity-id="'+escapeHTML(ch.polityId)+'"':'')+' data-chapter-no="'+ch.chapterNo+'">'+
-   '<div class="bioChapterHead">'+
-    '<span class="bioChapterNo">第 '+ch.chapterNo+' 章</span>'+
-    '<span class="bioChapterKind">'+escapeHTML(ch.kindLabel||'')+'</span>'+
-    '<span class="bioChapterPolity">'+escapeHTML(polity.name)+'</span>'+
-    '<span class="bioChapterYear">'+(ch.approx?'约 ':'')+fmt(rawYear)+'</span>'+
-   '</div>'+
-   '<h5 class="bioChapterTitle">'+escapeHTML(ch.title)+'</h5>'+
-   '<p class="bioChapterSummary">'+escapeHTML(ch.summary)+'</p>'+
-   '<div class="bioChapterFoot"><span class="bioChapterHint">'+(canLocate?'联动左图定位 ➔':Zhou.Time.isYear(rawYear)?'专题外背景，仅阅读叙述':'日期未定，仅阅读叙述')+'</span>'+(ch.eventReference?.status==='unindexed'?'<p class="notice">本章所述事件尚未单独收录。</p>':'')+'</div>'+
-  '</article>';
+function biographyChapters(chapters){
+ const cards=chapters.map(ch=>{
+  const year=ch.year&&typeof ch.year==='object'?Zhou.Time.encode(ch.year):ch.year;
+  const local=(!ch.polityDatasetId||ch.polityDatasetId===(D.datasetId||D.timeline?.topic))&&byId(ch.polityId);
+  const canLocate=local&&Zhou.Time.isYear(year)&&year<=timelineBounds.start&&year>=timelineBounds.end;
+  const polity=local?.name||Zhou.Branding.topicName(D.catalog?.find(t=>t.id===ch.polityDatasetId));
+  const date=Zhou.Time.isYear(year)?(ch.approx?'约 ':'')+fmt(year):'年份未详';
+  const action=canLocate?' data-action="bioChapter" data-id="'+year+':'+escapeHTML(ch.polityId)+':'+ch.chapterNo+'" data-year="'+year+'" data-polity-id="'+escapeHTML(ch.polityId)+'"':'';
+  return '<article class="bioChapterCard'+(canLocate?'':' narrativeOnly')+'"'+action+' data-chapter-no="'+ch.chapterNo+'">'+
+   '<div class="bioChapterHead"><span class="bioChapterYear">'+date+'</span>'+escapeHTML(polity)+
+   (canLocate?'<button type="button" class="bioChapterHint" aria-label="定位到'+date+'">定位 ↗</button>':'')+'</div>'+
+   '<h5 class="bioChapterTitle">'+escapeHTML(ch.title)+'</h5>'+prose(ch.summary,'bioChapterSummary')+'</article>';
  }).join('');
-
- const chapterSection='<div class="detailSection bioChapterSection">'+
-  '<h4>分章传记叙事流（共 '+chapters.length+' 章）</h4>'+
-  '<p class="notice">带定位提示的章节可联动时间轴；专题外背景和日期未定章节保留阅读内容。</p>'+
-  '<div class="bioChapterFlow">'+chapterCards+'</div>'+
-  '</div>';
-
- const countries=entry.states.map(id=>{
-  const s=byId(id);
-  return s?'<button data-action="state" data-id="'+id+'">'+escapeHTML(s.name)+'</button>':'';
- }).join('');
- const roles=events.flatMap(e=>(e.participants||[]).filter(v=>v.id===p.id).map(v=>'<p><b>'+escapeHTML(e.name)+'：</b>'+escapeHTML(v.relation)+'</p>')).join('');
-
- const journey=p.journey?.length?'<ol class="personJourney">'+p.journey.map(j=>'<li><span class="journeyDate">'+(Zhou.Time.isYear(j.year)?(j.approx?'约 ':'')+fmt(j.year):'年份未定 · 依阶段记载')+'</span><h5>'+escapeHTML(j.label)+'</h5><span class="journeyKind">'+escapeHTML(j.kind)+' · '+(byId(j.state)?.name||j.state)+'</span><p>'+escapeHTML(j.text)+'</p><div class="related"><button data-action="state" data-id="'+j.state+'">查看'+(byId(j.state)?.name||j.state)+'</button>'+(j.event?'<button data-action="event" data-id="'+j.event+'">相关事件</button>':'')+'</div></li>').join('')+'</ol>':'';
- const journeySection=journey?'<div class="detailSection"><h4>活动轨迹</h4>'+journey+'</div>':'';
-
- const rulerSection=(p.rulerKeys&&p.rulerKeys.length)?'<div class="detailSection"><h4>已收录的君主关联</h4><p class="notice">这些是在位区间中的人物关联，不表示此人全程任职，也不是生卒年。</p>'+(p.rulerKeys.map(key=>{const r=searchIndex.find(e=>e.key===key);return r?'<button class="listitem" data-action="ruler" data-id="'+r.data.id+'">'+escapeHTML(r.title)+'<small>'+escapeHTML(resultMeta(r))+'</small></button>':'';}).join('')||'<p class="notice">尚未收录可定位的具体君主关联。</p>')+'</div>':'';
-
- const relationsSection='<div class="detailSection"><h4>已收录任职 / 活动国家</h4><div class="related">'+countries+'</div><p class="notice">包含任职、辅政、游说、流亡及重大历史涉事政权。</p></div>'+
-  rulerSection+
-  journeySection+
-  (events.length?'<div class="detailSection"><h4>已收录相关事件</h4>'+roles+eventList(events)+'</div>':'');
-
- return heraldry+quoteCard+chapterSection+relationsSection+links(p.sources||[]);
+ return cards?'<section class="detailSection bioChapterSection"><h4>生平纪事</h4><div class="bioChapterFlow">'+cards+'</div></section>':'';
 }
-
+function renderBiographyReader(p,entry,events){
+ const bp=p.biographyPlan||{};
+ const header='<div class="bioHeraldry"><h3 class="detailTitle bioName">'+escapeHTML(p.name)+'</h3>'+
+  prose([p.role,bp.lifespan].filter(Boolean).join(' · '),'bioRole')+prose(p.origin,'notice')+'</div>'+prose(p.summary,'readerLead');
+ const monarchs=(p.servedMonarchs||[]).map(m=>{
+  const label={service:'出仕',diplomacy:'交涉'}[m.kind]||'';
+  return '<button type="button" class="monarchBadge" data-action="focusRuler" data-id="'+escapeHTML(m.tenureId)+'" title="'+escapeHTML(readerText(m.description||m.monarchName))+'">'+
+   (label?'<span class="monarchKind">'+label+'</span> ':'')+escapeHTML(m.monarchName)+'</button>';
+ }).join('');
+ const countries=entry.states.map(id=>byId(id)?'<button data-action="state" data-id="'+id+'">'+escapeHTML(byId(id).name)+'</button>':'').join('');
+ const roles=events.flatMap(e=>(e.participants||[]).filter(v=>v.id===p.id&&v.relation).map(v=>prose(e.name+' · '+v.relation))).join('');
+ const journey=(p.journey||[]).filter(j=>!bp.chapters?.some(c=>c.summary===j.text)).map(j=>{
+  const state=byId(j.state);
+  const date=Zhou.Time.isYear(j.year)?(j.approx?'约 ':'')+fmt(j.year):'年份未详';
+  return '<li><span class="journeyDate">'+date+'</span><h5>'+escapeHTML(j.label)+'</h5><span class="journeyKind">'+escapeHTML([j.kind,state?.name].filter(Boolean).join(' · '))+'</span>'+
+   prose(j.text)+'<div class="related">'+(state?'<button data-action="state" data-id="'+j.state+'">查看'+escapeHTML(state.name)+'</button>':'')+(j.event?'<button data-action="event" data-id="'+j.event+'">相关事件</button>':'')+'</div></li>';
+ }).join('');
+ const rulers=(p.rulerKeys||[]).map(key=>{
+  const r=searchIndex.find(e=>e.key===key);
+  return r?'<button class="listitem" data-action="ruler" data-id="'+r.data.id+'">'+escapeHTML(r.title)+'<small>'+escapeHTML(resultMeta(r))+'</small></button>':'';
+ }).join('');
+ return header+biographyChapters(bp.chapters||[])+
+  detailGroup('活动轨迹',journey?'<ol class="personJourney">'+journey+'</ol>':'')+
+  detailGroup('相关政权',countries?'<div class="related">'+countries+'</div>':'')+
+  detailGroup('相关君主',(monarchs?'<div class="related bioMonarchChain">'+monarchs+'</div>':'')+rulers)+
+  detailGroup('相关事件',events.length?roles+eventList(events):'')+
+  (p.sources?.length?detailGroup('史料出处',links(p.sources)):'');
+}
 function showPerson(name){
- const entry=searchIndex.find(e=>e.key===normalizeDetailKey('person:'+name));if(!entry)return;const p=entry.data,events=D.events.filter(e=>p.eventIds.includes(e.id));
+ const entry=searchIndex.find(e=>e.key===normalizeDetailKey('person:'+name));if(!entry)return;
+ const p=entry.data,events=D.events.filter(e=>p.eventIds.includes(e.id));
  appState.session.activePersonId=appState.session.figureHighlight?.kind==='person'?appState.session.figureHighlight.id:p.id;
  render();
-
- if(p.biographyPlan && !appState.session.legacyShareV1){
-  show('传记档案 · '+(p.biographyPlan.dynastyGroup||entry.states.map(id=>byId(id)?.name||id).join('、')),renderBiographyReader(p,entry,events),'person:'+p.id);
-  return;
- }
- const journey=p.journey?.length?'<ol class="personJourney">'+p.journey.map(j=>'<li><span class="journeyDate">'+(Zhou.Time.isYear(j.year)?(j.approx?'约 ':'')+fmt(j.year):'年份未定 · 依阶段记载')+'</span><h5>'+escapeHTML(j.label)+'</h5><span class="journeyKind">'+escapeHTML(j.kind)+' · '+byId(j.state).name+'</span><p>'+escapeHTML(j.text)+'</p><div class="related"><button data-action="state" data-id="'+j.state+'">查看'+byId(j.state).name+'</button>'+(j.event?'<button data-action="event" data-id="'+j.event+'">相关事件</button>':'')+'</div></li>').join('')+'</ol>':'<p class="notice">完整活动轨迹尚待补充。下方仅列已收录的君主关联和具体事件，不据君主在位年推算任期或生卒年。</p>';
- const countries=entry.states.map(id=>'<button data-action="state" data-id="'+id+'">'+byId(id).name+'</button>').join('');
- const roles=events.flatMap(e=>(e.participants||[]).filter(v=>v.id===p.id).map(v=>'<p><b>'+escapeHTML(e.name)+'：</b>'+escapeHTML(v.relation)+'</p>')).join('');
- show('人物 · '+entry.states.map(id=>byId(id).name).join('、'),'<h3 class="detailTitle">'+escapeHTML(p.name)+'</h3><p class="notice">'+escapeHTML(p.role||'已收录人物')+'</p>'+(p.origin?'<p class="notice">出身：'+escapeHTML(p.origin)+'</p>':'')+'<div class="detailSection"><h4>简要生平与主要事迹</h4><p>'+escapeHTML(p.summary)+'</p></div><div class="detailSection"><h4>已收录任职 / 活动国家</h4><div class="related">'+countries+'</div><p class="notice">包含任职、游说、流亡及事件活动；具体身份以各阶段标注为准。</p></div><div class="detailSection"><h4>活动轨迹</h4>'+journey+'</div><div class="detailSection"><h4>已收录的君主关联</h4><p class="notice">这些是在位区间中的人物关联，不表示此人全程任职，也不是生卒年。</p>'+(p.rulerKeys.map(key=>{const r=searchIndex.find(e=>e.key===key);return '<button class="listitem" data-action="ruler" data-id="'+r.data.id+'">'+escapeHTML(r.title)+'<small>'+escapeHTML(resultMeta(r))+'</small></button>';}).join('')||'<p class="notice">尚未收录可定位的具体君主关联。</p>')+'</div><div class="detailSection"><h4>已收录相关事件</h4>'+roles+eventList(events)+'</div>'+links(p.sources||[]),'person:'+p.id);
+ show('人物 · '+(p.biographyPlan?.dynastyGroup||entry.states.map(id=>byId(id).name).join('、')),renderBiographyReader(p,entry,events),'person:'+p.id);
 }
 function eventNarrative(e){
- const n=e.narrative,sections=n?[['背景',n.background],['经过',n.process],['结果',n.result],['后续影响',n.impact]]:[['背景','背景资料尚待补充。可沿下方同国事件继续阅读。'],['经过',e.description],['结果','本条尚未单独整理结果，采用上方事件摘要记载。'],['后续影响','后续影响尚待校勘，不从年份先后推断因果。']];
- const linksTo=(n?.related||[]).map(id=>D.events.find(v=>v.id===id)).filter(Boolean),earlier=linksTo.filter(v=>v.year>=e.year),later=linksTo.filter(v=>v.year<e.year);
- const neighbors=linksTo.length?[]:D.events.filter(v=>v.id!==e.id&&v.states.some(id=>e.states.includes(id))).sort((a,b)=>Math.abs(a.year-e.year)-Math.abs(b.year-e.year)).slice(0,4);
- return '<div class="eventStory">'+sections.map(([title,text])=>'<section><h4>'+title+'</h4><p>'+escapeHTML(text)+'</p></section>').join('')+'</div><div class="detailSection"><h4>前后事件</h4><p class="notice">'+(n?'按主题整理的阅读线索；关联并不一律表示直接因果。':'同国邻近事件仅按时间关联，不表示因果。')+'</p>'+(linksTo.length?(earlier.length?'<h5>前置 / 同期节点</h5>'+eventList(earlier):'')+(later.length?'<h5>后续节点</h5>'+eventList(later):''):eventList(neighbors))+'</div>';
+ const n=e.narrative;
+ const sections=[n?.background,n?.process,n?.result,n?.impact].map(readerText).filter((v,i,all)=>v&&all.indexOf(v)===i);
+ const related=(n?.related||[]).map(id=>D.events.find(v=>v.id===id)).filter(Boolean);
+ const nearby=related.length?related:D.events.filter(v=>v.id!==e.id&&v.states.some(id=>e.states.includes(id))).sort((a,b)=>Math.abs(a.year-e.year)-Math.abs(b.year-e.year)).slice(0,4);
+ return '<div class="eventStory">'+(sections.length?sections:[e.description]).map(v=>prose(v)).join('')+'</div>'+
+  (nearby.length?detailGroup(related.length?'相关事件':'同一政权的前后大事',eventList(nearby)):'');
 }
 function openSearchResult(key){
  key=normalizeDetailKey(key);
  const entry=searchIndex.find(e=>e.key===key);if(!entry)return;prepareDetailNavigation();appState.search.searchTarget=key;for(const id of entry.states)appState.conditions.selected.add(id);appState.session.activeEventId=null;appState.conditions.category='all';$('#category').value='all';appState.layout.mode='both';$('#mode').value='both';if(appState.layout.density==='overview'){appState.layout.density='auto';$('#density').value='auto';}
  if(entry.type==='country'){const s=entry.data;if(s.end<appState.conditions.end){appState.conditions.end=timelineBounds.end;syncViewControls();}appState.layout.px=Math.max(.8,Math.min(24,(vp.clientWidth-labelWidth()-18)/(s.start-Math.max(s.end,appState.conditions.end)+1)));render();vp.scrollLeft=Math.max(0,x(s.start));scrollToSearchState(s.id);showState(s.id);}
- else if(entry.undated){render();scrollToSearchState(entry.states[0]);const r=entry.data;show('未定位的君主 · '+byId(entry.states[0]).name,'<h3 class="detailTitle">'+escapeHTML(r.name)+'</h3><p>'+escapeHTML(r.known||'在位起讫尚未可靠定位。')+'</p><p class="notice">保留于国家世系中，不将不完整年份强行放入时间线。</p>'+links(r.source?[{title:'采用的世系资料',url:r.source}]:[])+'<button data-action="state" data-id="'+entry.states[0]+'">查看国家世系</button>',entry.key);}
+ else if(entry.undated){render();scrollToSearchState(entry.states[0]);const r=entry.data;show('在位起讫未详 · '+byId(entry.states[0]).name,'<h3 class="detailTitle">'+escapeHTML(r.name)+'</h3><p>'+escapeHTML(r.known||'在位起讫未详。')+'</p>'+links(r.source?[{title:'采用的世系资料',url:r.source}]:[])+'<button data-action="state" data-id="'+entry.states[0]+'">查看国家世系</button>',entry.key);}
  else{if(Zhou.Time.isYear(entry.year)&&entry.year<appState.conditions.end){appState.conditions.end=timelineBounds.end;syncViewControls();}appState.layout.px=Math.max(7,appState.layout.px);render();if(Zhou.Time.isYear(entry.year))setCursor(entry.year,true);if(entry.states.length)scrollToSearchState(entry.states[0]);if(entry.type==='ruler')showRuler(entry.data.id);else if(entry.type==='person')showSearchPerson(entry);else{const savedQuery=appState.search.query;showEvent(entry.data.id);appState.search.query=savedQuery;$('#search').value=appState.search.query;appState.search.searchTarget=key;render();setCursor(entry.year,true);scrollToSearchState(entry.states[0]);}}
  renderSearchResults();document.querySelectorAll('[data-period]').forEach(b=>b.classList.toggle('active',false));
 }
@@ -2746,7 +2734,7 @@ function detailCorrectionURL(key=navigation.key){
 }
 function detailCorrectionLink(key){
  const url=detailCorrectionURL(key);
- return url?'<p class="notice" data-correction-entry="true"><a data-correction-link="true" href="'+escapeHTML(url)+'" target="_blank" rel="noopener noreferrer">反馈此条资料问题 ↗</a> · 打开 GitHub 预填表单，由你核对后提交。</p>':'';
+ return url?'<p class="notice" data-correction-entry="true"><a data-correction-link="true" href="'+escapeHTML(url)+'" target="_blank" rel="noopener noreferrer">反馈此条资料问题 ↗</a></p>':'';
 }
 function refreshDetailCorrectionLink(){
  const link=$('#detailBody').querySelector?.('[data-correction-link]');
@@ -2755,11 +2743,11 @@ function refreshDetailCorrectionLink(){
 function detailCrossLinks(key){
  const entry=searchIndex.find(e=>e.key===normalizeDetailKey(key));if(!entry||!['country','person'].includes(entry.type)||typeof Zhou.createEntityLinks!=='function')return '';
  const entries=Zhou.createEntityLinks({index:window.ZHOU_ENTITY_LINKS,data:D,search:searchService}).links(entry.type,entry.data.id);if(!entries.length)return '';
- return '<nav class="crossTopicLinks" aria-label="此条目的其他专题收录"><strong>跨卷收录</strong>'+entries.map(link=>'<a data-cross-topic="'+escapeHTML(link.datasetId)+'" href="'+escapeHTML(link.href)+'">前往【'+escapeHTML(Zhou.Branding.topicName({id:link.datasetId,name:link.name}))+'】 →</a>').join('')+'<small>同一稳定ID在各卷的独立记录；不合并事实，也不表示已确认的后续活动。</small></nav>';
+ return '<nav class="crossTopicLinks" aria-label="此条目的其他专题收录"><strong>另见</strong>'+entries.map(link=>'<a data-cross-topic="'+escapeHTML(link.datasetId)+'" href="'+escapeHTML(link.href)+'">前往【'+escapeHTML(Zhou.Branding.topicName({id:link.datasetId,name:link.name}))+'】 →</a>').join('')+'</nav>';
 }
 function show(tag,html,key=null){
  prepareDetailNavigation();navigation.enter(key);
- navigation.key=key;$('#detailTag').textContent=tag;$('#detailBody').innerHTML=detailCrossLinks(key)+html+detailCorrectionLink(key);updateDetailBack();if(!$('#detail').open)$('#detail').showModal();$('#detailBack').focus?.({preventScroll:true});$('#detail').scrollTop=0;$('#detailBody').scrollTop=0;pageEffects.recordVisit(key);pageEffects.share();detailSheet?.sync();
+ navigation.key=key;$('#detailTag').textContent=tag;$('#detailBody').innerHTML=html+detailCrossLinks(key)+detailCorrectionLink(key);updateDetailBack();if(!$('#detail').open)$('#detail').showModal();$('#detailBack').focus?.({preventScroll:true});$('#detail').scrollTop=0;$('#detailBody').scrollTop=0;pageEffects.recordVisit(key);pageEffects.share();detailSheet?.sync();
 }
 function backDetail(){
  pageEffects.rememberDetail();const frame=navigation.back();if(!frame){closeDetail();return;}navigation.pending=null;restoreDetailView(frame.view);
@@ -2789,15 +2777,26 @@ function chronologyOpinionDate(opinion){
 }
 function chronologyDatingDetails(record){
  const d=record.dating,alternatives=d?.alternatives||[];
- // Non-disputed legacy detail wording remains unchanged, including the Zhou
- // source qualification. Never infer an alternative from dates in free text.
- if(d?.level!=='disputed'&&!alternatives.length)return datingDetails(d);
+ const details=datingDetails(d);
+ if(!alternatives.length)return details;
  const adopted=Zhou.Time.isYear(record.year)?eventDateLabel(record):range(record.start,record.end,Boolean(record.approx||record.approxStart||record.approxEnd));
- return datingDetails({...d,alternatives:[]})+'<div class="chronologyComparison" aria-label="本图采用与已有异说对照"><article class="chronologyAdopted"><h5>本图采用的图示定位</h5><strong class="chronologyDate">'+escapeHTML(adopted)+'</strong><p class="notice">用于图上定位，不表示已裁决其他纪年或口径。</p>'+links(d?.sources||[])+'</article>'+alternatives.map(a=>'<article class="chronologyAlternative"><h5>'+escapeHTML(a.label)+'</h5><strong class="chronologyDate">'+escapeHTML(chronologyOpinionDate(a))+'</strong><p>'+escapeHTML(a.explanation)+'</p>'+links(a.sources||[])+'</article>').join('')+'</div>'+(alternatives.length<2?'<p class="notice chronologyCoverage">'+(d?.reviewStatus==='legacy'?'旧资料':'现有资料')+'尚不足双口径对照；仅列已有记录，未补造第二项异说。未给出的年份不作推算。</p>':'')+'<details class="dateOpinions"><summary>如何阅读不同纪年与口径 · '+alternatives.length+'项已有记录</summary><p class="notice">图示定位与异说分别保留；差异可能来自起讫、元年或终结口径，须结合各项原说明与来源核查，不能只凭数字判断。</p></details>';
+ return details+'<details class="dateOpinions"><summary>对照不同纪年 · '+alternatives.length+' 条</summary>'+
+  '<div class="chronologyComparison"><article class="chronologyAdopted"><h5>时间线采用</h5><strong class="chronologyDate">'+escapeHTML(adopted)+'</strong></article>'+
+  alternatives.map(a=>'<article class="chronologyAlternative"><h5>'+escapeHTML(a.label)+'</h5><strong class="chronologyDate">'+escapeHTML(chronologyOpinionDate(a))+'</strong><p>'+escapeHTML(a.explanation)+'</p>'+links(a.sources)+'</article>').join('')+'</div></details>';
+}
+function detailHeading(record,date,hasUndated=false){
+ return '<h3 class="detailTitle">'+escapeHTML(record.name)+'</h3><div class="detailMeta"><span class="datebadge">'+escapeHTML(date)+'</span>'+certaintyBadge(record.dating)+detailSectionNavigation(hasUndated)+'</div>';
+}
+function detailGroup(title,body){
+ return body?'<section class="detailSection"><h4>'+escapeHTML(title)+'</h4>'+body+'</section>':'';
+}
+function referenceSections(record,sources,extra=''){
+ return '<section class="detailSection" id="detail-dating" tabindex="-1" aria-label="纪年与异说"><h4>纪年与异说</h4>'+extra+chronologyDatingDetails(record)+'</section>'+
+  '<section class="detailSection" id="detail-sources" tabindex="-1" aria-label="史料出处"><h4>史料出处</h4>'+links(sources)+'</section>';
 }
 function undatedLineageDetails(state){
  if(!state.undated?.length)return '';
- return '<section class="detailSection" id="undated-lineage" tabindex="-1" aria-labelledby="undated-lineage-title"><h4 id="undated-lineage-title">未定位的君主与前期领袖</h4><p class="notice">以下按原资料世系顺序列出，序号不是定年位置；记载中的个别年份不等于完整在位区间，不放入时间轴。</p><ol class="undatedLineage">'+state.undated.map(r=>'<li id="'+escapeHTML(r.id)+'" data-undated-id="'+escapeHTML(r.id)+'"><button class="listitem" data-action="searchHit" data-id="undated:'+escapeHTML(r.id)+'">'+escapeHTML(r.name)+(r.person?' · '+escapeHTML(r.person):'')+'<small>'+escapeHTML(r.known||'在位起讫不详')+'</small></button></li>').join('')+'</ol></section>';
+ return '<section class="detailSection" id="undated-lineage" tabindex="-1" aria-labelledby="undated-lineage-title"><h4 id="undated-lineage-title">未定位的君主与前期领袖</h4><p class="notice">以下按世系排列，在位起讫未详。</p><ol class="undatedLineage">'+state.undated.map(r=>'<li id="'+escapeHTML(r.id)+'" data-undated-id="'+escapeHTML(r.id)+'"><button class="listitem" data-action="searchHit" data-id="undated:'+escapeHTML(r.id)+'">'+escapeHTML(r.name)+(r.person?' · '+escapeHTML(r.person):'')+'<small>'+escapeHTML(r.known||'在位起讫不详')+'</small></button></li>').join('')+'</ol></section>';
 }
 // Restored detail HTML can contain an older reference-line year. Refresh on
 // restore and immediately before native link activation (including middle-click
@@ -2812,29 +2811,64 @@ $('#detailBody').addEventListener('click',event=>{
 });
 function sameYearTenureDetails(state,ruler){
  const peers=state.rulers.filter(r=>r.start===ruler.start||r.end===ruler.start);if(peers.length<2)return '';
- return '<section class="detailSection sameYearTenures"><h4>'+fmt(ruler.start)+'起讫的任期条目</h4><p class="notice">按原资料展示次序列出；年级精度不能确定年内月日、真实继承顺序或全年并立。同一人物复位仍保留独立任期。</p>'+peers.map((r,i)=>'<button class="listitem" data-action="ruler" data-id="'+escapeHTML(r.id)+'"'+(r.id===ruler.id?' disabled aria-current="true"':'')+'>展示 '+(i+1)+' · '+escapeHTML(r.name)+'<small>'+range(r.start,r.end,r.approx)+' · '+escapeHTML(r.role||'任期')+'</small></button>').join('')+'</section>';
+ return '<section class="detailSection sameYearTenures"><h4>'+fmt(ruler.start)+'的君位更替与并立</h4><p class="notice">同年可能有多人先后在位，也可能并立。复位另列。</p>'+peers.map((r,i)=>'<button class="listitem" data-action="ruler" data-id="'+escapeHTML(r.id)+'"'+(r.id===ruler.id?' disabled aria-current="true"':'')+'>'+(i+1)+' · '+escapeHTML(r.name)+'<small>'+range(r.start,r.end,r.approx)+' · '+escapeHTML(r.role||'任期')+'</small></button>').join('')+'</section>';
 }
 function showRuler(id){
  const s=D.states.find(s=>s.rulers.some(r=>r.id===id));if(!s)return;const r=s.rulers.find(r=>r.id===id);
  const es=historyService.eventsInRange({from:rulerComparisonStart(r),to:r.end,states:[s.id]});
  const linkedPerson=r.personId?historyService.person(r.personId):null;
-  const bio=r.biography||{summary:r.description||linkedPerson?.summary||'个人生平记载尚待补充。',sources:linkedPerson?.sources||[]};
- const ministers=(r.ministers||[]).map(m=>'<article class="ministerCard"><h5>'+personButton(m.id,m.name)+' <span>'+escapeHTML(m.role)+'</span></h5><p class="relation">'+escapeHTML(m.relation||'')+'</p><p>'+escapeHTML(m.summary)+'</p>'+links(m.sources||[])+'</article>').join('');
- const sources=[...(r.source?[{title:isZhouTopic&&r.source.includes('wikisource')?'《史记》相关年表':'采用的君主纪年表（汇编，待逐条校勘）',url:r.source}]:[]),...(r.sources||[]),...(bio.sources||[])].filter(v=>v?.url).filter((v,i,a)=>a.findIndex(w=>w.url===v.url)===i);
- show(s.name+' · '+r.role,'<h3 class="detailTitle">'+escapeHTML(r.name)+'</h3>'+detailSectionNavigation()+(r.associationNote?'<p class="notice">'+escapeHTML(r.associationNote)+'</p>':'')+'<span class="datebadge">'+range(r.start,r.end,r.approx)+'</span>'+(linkedPerson?'<p class="notice">人物档案：'+personButton(linkedPerson.id,linkedPerson.name)+'</p>':'')+(r.person?'<p class="notice">本名 / 记载名：'+escapeHTML(r.person)+'</p>':'')+'<div class="detailSection"><h4>简要生平</h4><p class="bioScope">'+escapeHTML(bio.detailLevel||'记载摘要')+'</p><p>'+escapeHTML(bio.summary)+'</p>'+(bio.note?'<p class="notice">'+escapeHTML(bio.note)+'</p>':'')+'</div><div class="detailSection"><h4>关键臣子与将领</h4>'+ (ministers||'<p class="notice">'+escapeHTML(r.ministerCoverage||'尚未收录可靠的相关人物资料。')+'</p>')+'</div><section class="detailSection" id="detail-dating" tabindex="-1" aria-label="纪年可信度与不同说法"><h4>纪年可信度与不同说法</h4>'+chronologyDatingDetails(r)+'</section><div class="detailSection"><h4>即位、元年与结局</h4>'+chronologyDetails(r)+(r.note?'<p>'+escapeHTML(r.note)+'</p>':'')+'</div><div class="warning">'+(r.approx?'此区间含推定或争议年代。':'采用年级精度；同年更替不表示两人全年同时在位。')+' 多数区间采用元年纪年，实际即位可能在前一年。'+escapeHTML(s.note)+'</div>'+sameYearTenureDetails(s,r)+'<div class="detailSection"><h4>期间已收录事件 · '+es.length+'</h4>'+eventList(es)+'</div><section class="detailSection" id="detail-sources" tabindex="-1" aria-label="核查来源"><h4>核查来源</h4>'+links(sources)+'</section><div class="related"><button data-action="state" data-id="'+s.id+'">查看'+s.name+'全部世系</button><button data-action="locate" data-id="'+r.start+'">定位在位起点</button></div>','ruler:'+id);
+ const bio=r.biography||{summary:r.description||linkedPerson?.summary,sources:linkedPerson?.sources};
+ const ministers=(r.ministers||[]).map(m=>{
+  const relation=m.relation==='与'+r.name+'相关的'+m.role?'':m.relation;
+  return '<article class="ministerCard"><h5>'+personButton(m.id,m.name)+' <span>'+escapeHTML(m.role)+'</span></h5>'+prose(relation,'relation')+prose(m.summary)+links(m.sources)+'</article>';
+ }).join('');
+ const sources=[...(r.source?[{title:isZhouTopic&&r.source.includes('wikisource')?'《史记》相关年表':'君主纪年表',url:r.source}]:[]),...(r.sources||[]),...(bio.sources||[])].filter(v=>v?.url).filter((v,i,a)=>a.findIndex(w=>w.url===v.url)===i);
+ const name=r.person?.replace(/（$/,'');
+ const person=linkedPerson?'<p class="notice">人物小传 · '+personButton(linkedPerson.id,linkedPerson.name)+'</p>':
+  name&&name!==r.name&&!bio.summary?.includes(name)?prose('记载名 · '+name,'notice'):'';
+ const notes=[bio.summary,bio.note,r.note,r.associationNote].map(readerText).filter((v,i,all)=>v&&all.indexOf(v)===i&&v!==r.dating?.reason);
+ show(s.name+' · '+r.role,detailHeading(r,range(r.start,r.end,r.approx))+person+
+  notes.map((v,i)=>prose(v,i?'':'readerLead')).join('')+
+  (es.length?detailGroup('在位期间',eventList(es)):'')+
+  detailGroup('相关人物',ministers)+sameYearTenureDetails(s,r)+referenceSections(r,sources,chronologyDetails(r))+
+  '<div class="related"><button data-action="state" data-id="'+s.id+'">查看'+s.name+'全部世系</button><button data-action="locate" data-id="'+r.start+'">定位在位起点</button></div>','ruler:'+id);
 }
 const eventList=es=>es.length?es.sort((a,b)=>b.year-a.year).map(e=>'<button class="listitem" data-action="event" data-id="'+e.id+'">'+range(e.year,isIntervalEvent(e)?e.endYear:e.year,e.approx)+' · '+escapeHTML(e.name)+'<small>'+e.kind+' · '+e.states.map(id=>byId(id).name).join('、')+'</small></button>').join(''):'<p class="notice">这一时期的重大事件尚未收录。</p>';
 function focusEvent(id){const e=D.events.find(e=>e.id===id);if(!e)return;appState.session.activeEventId=id;appState.search.searchTarget=null;if(appState.layout.density==='overview'){appState.layout.density='auto';$('#density').value='auto';}appState.search.query='';$('#search').value='';appState.conditions.category='all';$('#category').value='all';appState.layout.mode='both';$('#mode').value='both';for(const state of e.states)appState.conditions.selected.add(state);if(e.year<appState.conditions.end){appState.conditions.end=timelineBounds.end;syncViewControls();}appState.layout.px=Math.max(7,appState.layout.px);const referenceYear=eventReferenceYear(e);setCursor(referenceYear);render();setCursor(referenceYear,true);}
-function renderEventFocus(){const e=activeEvent(),box=$('#eventFocus');box.hidden=!e;if(!e){box.innerHTML='';return;}box.innerHTML='<div class="focusHeading"><strong>'+eventDateLabel(e)+' · '+escapeHTML(e.name)+'</strong>'+certaintyBadge(e.dating)+'<button data-action="relatedOnly" data-id="'+e.id+'">仅比较相关国家</button><button data-action="event" data-id="'+e.id+'">事件详情</button><button data-action="clearEvent" aria-label="清除事件联动">清除联动</button></div><div class="focusCountries">'+e.states.map(id=>{const state=byId(id),rulers=rulersAt(state,eventReferenceYear(e));return '<span class="focusCountry"><b>'+state.name+'</b> '+(rulers.length?rulers.map(r=>'<button data-action="ruler" data-id="'+r.id+'">'+escapeHTML(r.name)+'</button>').join(' / '):'君主纪年待考')+'</span>';}).join('')+'</div><div class="focusPeople">'+(e.participants.length?'<span>相关人物</span>'+e.participants.map((p,i)=>'<button class="personChip" data-action="participant" data-id="'+e.id+':'+i+'" title="'+escapeHTML(p.relation)+'">'+escapeHTML(p.name)+' · '+byId(p.state).name+'</button>').join(''):'<span class="notice">'+escapeHTML(e.participantCoverage)+'</span>')+'</div>';}
+function renderEventFocus(){const e=activeEvent(),box=$('#eventFocus');box.hidden=!e;if(!e){box.innerHTML='';return;}box.innerHTML='<div class="focusHeading"><strong>'+eventDateLabel(e)+' · '+escapeHTML(e.name)+'</strong>'+certaintyBadge(e.dating)+'<button data-action="relatedOnly" data-id="'+e.id+'">仅比较相关国家</button><button data-action="event" data-id="'+e.id+'">事件详情</button><button data-action="clearEvent" aria-label="清除事件联动">清除联动</button></div><div class="focusCountries">'+e.states.map(id=>{const state=byId(id),rulers=rulersAt(state,eventReferenceYear(e));return '<span class="focusCountry"><b>'+state.name+'</b> '+(rulers.length?rulers.map(r=>'<button data-action="ruler" data-id="'+r.id+'">'+escapeHTML(r.name)+'</button>').join(' / '):'君主纪年待考')+'</span>';}).join('')+'</div><div class="focusPeople">'+(e.participants.length?'<span>相关人物</span>'+e.participants.map((p,i)=>'<button class="personChip" data-action="participant" data-id="'+e.id+':'+i+'" title="'+escapeHTML(p.relation)+'">'+escapeHTML(p.name)+' · '+byId(p.state).name+'</button>').join(''):'')+'</div>';}
 function showEvent(id){const e=D.events.find(e=>e.id===id);if(!e)return;prepareDetailNavigation();focusEvent(id);
  const contemporaries=e.states.map(id=>{const state=byId(id);return '<article class="contemporary"><b>'+state.name+'</b><div>'+ (rulersAt(state,eventReferenceYear(e)).map(r=>'<button data-action="ruler" data-id="'+r.id+'">'+escapeHTML(r.name)+' · '+range(r.start,r.end,r.approx)+'</button>').join('')||'<p class="notice">君主纪年待考</p>')+'</div></article>';}).join('');
- show(e.kind+' · 列国事件','<h3 class="detailTitle">'+escapeHTML(e.name)+'</h3>'+detailSectionNavigation()+'<span class="datebadge">'+range(e.year,isIntervalEvent(e)?e.endYear:e.year,e.approx)+'</span><section id="detail-dating" tabindex="-1" aria-label="纪年与异说">'+chronologyDatingDetails(e)+'</section>'+eventNarrative(e)+'<div class="detailSection"><h4>'+(isIntervalEvent(e)?'参考年 '+fmt(eventReferenceYear(e))+'在位君主':'当年在位君主')+'</h4>'+(isIntervalEvent(e)?'<p class="notice">仅列参考年在位者，不表示其贯穿整个事件区间或全程参与。</p>':'')+'<p class="notice">用于同年对照；已核实的实际即位年一并纳入，条带仍采用年表起点。在位不等于亲自参战或参与此事。</p>'+contemporaries+'</div><div class="detailSection"><h4>已收录的相关人物</h4><p class="notice">'+escapeHTML(e.participantCoverage)+'</p>'+e.participants.map(participantCard).join('')+'</div><section class="detailSection" id="detail-sources" tabindex="-1" aria-label="原典与纪年核查"><h4>原典与纪年核查</h4><p class="notice">原典提供记载，'+(isZhouTopic?'公元前年份由纪年表换算':'年代由采用的纪年表换算')+'；有异说时分别列明。</p>'+links(e.sources)+'</section><div class="related"><button data-action="eventChart" data-id="'+e.id+'">查看图上联动</button></div>','event:'+id);
+ const ref=isIntervalEvent(e)?'参考年 '+fmt(eventReferenceYear(e))+'在位君主':'当年在位君主';
+ show(e.kind+' · 事件',detailHeading(e,range(e.year,isIntervalEvent(e)?e.endYear:e.year,e.approx))+
+  eventNarrative(e)+detailGroup('相关人物',e.participants.map(participantCard).join(''))+
+  detailGroup(ref,contemporaries)+referenceSections(e,e.sources)+
+  '<div class="related"><button data-action="eventChart" data-id="'+e.id+'">在时间线上查看</button></div>','event:'+id);
 }
-function showState(id){const s=byId(id);if(!s)return;
- const sources=[...(isZhouTopic?[D.sources[2],D.sources[3]].filter(Boolean):D.sources||[]),...(s.sources||[])];
- show(isZhouTopic&&s.id==='zhou'?'周王室 · 参照':'政权 · '+(s.region||s.name),'<h3 class="detailTitle">'+escapeHTML(s.name)+'</h3>'+detailSectionNavigation(Boolean(s.undated?.length))+'<span class="datebadge">'+range(s.start,s.end,s.approxStart||s.approxEnd)+'</span><section id="detail-dating" tabindex="-1" aria-label="纪年与异说">'+chronologyDatingDetails(s)+'</section><p>'+escapeHTML(s.ending)+'</p><div class="warning">'+escapeHTML(s.note)+' 起点为约年时，线段左端仅为示意。</div><div class="detailSection"><h4>君主 / 领袖 · '+s.rulers.length+'个在位区间</h4>'+s.rulers.map(r=>'<button class="listitem" data-action="ruler" data-id="'+r.id+'">'+escapeHTML(r.name)+(r.person?' · '+escapeHTML(r.person):'')+'<small>'+range(r.start,r.end,r.approx)+' · '+r.role+'</small></button>').join('')+'</div>'+undatedLineageDetails(s)+'<div class="detailSection"><h4>重大事件</h4>'+eventList(D.events.filter(e=>e.states.includes(s.id)))+'</div><section class="detailSection" id="detail-sources" tabindex="-1" aria-label="核查来源"><h4>核查来源</h4>'+links(sources)+'</section>','country:'+id);
+function showState(id){
+ const s=byId(id);if(!s)return;
+ const sources=s.sources?.length?s.sources:isZhouTopic?[D.sources[2],D.sources[3]].filter(Boolean):D.sources;
+ const rulers=s.rulers.map(r=>'<button class="listitem" data-action="ruler" data-id="'+r.id+'">'+escapeHTML(r.name)+(r.person&&r.person!==r.name?' · '+escapeHTML(r.person.replace(/（$/,'')):'')+'<small>'+range(r.start,r.end,r.approx)+' · '+escapeHTML(r.role)+'</small></button>').join('');
+ const events=D.events.filter(e=>e.states.includes(s.id));
+ const note=readerText(s.note),ending=readerText(s.ending);
+ const record=note&&note===readerText(s.dating?.reason)?{...s,dating:{...s.dating,reason:''}}:s;
+ show(isZhouTopic&&s.id==='zhou'?'周王室':'政权 · '+(s.region||s.name),
+  detailHeading(s,range(s.start,s.end,s.approxStart||s.approxEnd),Boolean(s.undated?.length))+
+  prose(note,'readerLead')+(ending!==note?prose(ending):'')+
+  detailGroup('君主与领袖',rulers)+undatedLineageDetails(s)+
+  (events.length?detailGroup('大事年表',eventList(events)):'')+referenceSections(record,sources),'country:'+id);
 }
-function showAbout(){if(!isZhouTopic){show('资料与纪年','<h3 class="detailTitle">'+escapeHTML(D.title||'历史对照图')+'</h3><p>横向是共同年代，纵向是政权。相同年份上下对照；条带表示已收录的任期，事件可查看详情。</p><div class="detailSection"><h4>范围与分期</h4><p>'+range(timelineBounds.start,timelineBounds.end)+'</p><p>'+timelinePeriods.map(p=>escapeHTML(p.name)+' · '+range(p.start,p.end)).join('；')+'</p></div><p>'+escapeHTML(D.metadata?.scopeNote||'仅展示资料中已收录的政权、任期与事件；空白不代表没有历史。')+'</p><p>公元前与公元纪年明确区分，没有公元0年。年份未定的记录不放入时间线。</p><div class="detailSection"><h4>来源</h4>'+links(D.sources||[])+'</div>');return;}show('资料与纪年','<h3 class="detailTitle">如何读这张对照图</h3><p>横向是共同年代，纵向是国家。相同年份上下对照；君主条是所采用年表的在位区间，菱形是精选事件，红色端点表示终结或身份转变。</p><div class="warning">这是可继续校勘的资料集。君主起讫以检索汇编为底表，重大事件参照《史记》相关篇目。君主结局尚未逐条核实，详情会明确标注。</div><div class="detailSection"><h4>范围与分期</h4><p>覆盖周王室与17个主要诸侯国；从约前1046年到前256年，可延伸到前221年。春秋段从前770年起，战国段从前475年起；前453年、前403年也是不同研究中的战国起点。本图分区是阅读约定。</p><p>西周前841年以前的精确年代多属推定。斜线君主条与虚线存续线表示约年、传统推定或争议。</p></div><div class="detailSection"><h4>即位、元年、同年更替</h4><p>元年常在实际即位的次年，不能把年表的第一年一概理解为即位日期。图按整年绘制，同年发生的短期君主分层显示，未尝试推断月份。</p></div><div class="detailSection"><h4>灭亡与复国</h4><p>陈、蔡的复国显示为线段中断；齐的姜氏与田氏、晋与曲沃分别分层。晋终结、越瓦解采用一系口径并标争议。赵、燕保留残余政权直到前222年。卫延续到前209年，超出图范围时显示延续标记。</p></div><div class="detailSection"><h4>人物简介</h4><p>君主详情提供简要生平与关联臣子、将领的介绍，并标明任职或关联身份。已补充'+D.peopleCoverage.detailedRulerIntervals+'个在位区间的生平简介，'+D.peopleCoverage.ministerProfiles+'位已收录人物；其他区间提供纪年与记载摘要。未收录人物不表示没有辅臣。</p></div><div class="detailSection"><h4>覆盖情况</h4><p>'+D.states.reduce((n,s)=>n+s.rulers.length,0)+'个有起讫的在位区间，'+D.states.reduce((n,s)=>n+s.undated.length,0)+'项未定位君主 / 前期领袖，'+D.events.length+'条精选重大事件。空白与无事件提示表示未收录，不是历史空白。</p></div><div class="detailSection"><h4>缩放、事件与研究组合</h4><p>自动密度分为远景、常规、细节：缩小时保留国家兴亡与精选关键事件，放大后逐步显示君主姓名、年份与具体事件。点击事件会联动相关国家、当年君主与已核实的人物；在位不等于亲自参与。</p><p>国家旁的“钉”固定该行到上方，滚动时保持可见。研究组合保存选择、顺序、固定行、行高与时间范围，默认保存在当前浏览器，可导出、导入以跨设备使用。</p><p>可信度指图示年代：较确定表示年表定位较稳定，推定表示约年或传统推算，存在异说表示已有不同纪年或口径。人物结局的核实程度另列。</p></div><div class="detailSection"><h4>来源</h4>'+links(D.sources)+'</div><p class="notice">资料整理：'+D.updated+' · '+D.version+'</p>');}
+function showAbout(){
+ const brand=Zhou.Branding.resolve(D);
+ const periods=timelinePeriods.map(p=>prose(p.name+' · '+range(p.start,p.end))).join('');
+ show('读图与史源','<h3 class="detailTitle">'+escapeHTML(brand.title)+'</h3>'+
+  prose('横向看年代，纵向看同一年各地的君主和大事。点人名读生平，点菱形看事件。放大时间线，会显示更多姓名和年份。','readerLead')+
+  detailGroup('范围与分期',prose(brand.scope)+periods+(isZhouTopic?prose('这里从前770年算起春秋，从前475年算起战国。也有学者以晋阳之战（前453年）或三家列侯（前403年）为战国的开端。'):''))+
+  detailGroup('纪年怎么看',prose('斜纹和虚线提示年代有不确定之处。“定”表示年份较确定，“推”表示年份靠推算，“异”表示文献或年表有不同说法。点开条目可以核对依据。')+
+   prose('即位和元年有时相差一年。同一年里可能有几位君主先后在位。没有确切起讫的君主，按世系列在各国年表之后。'))+
+  (isZhouTopic?detailGroup('灭亡与复国',prose('陈、蔡有过复国，断开的线段对应亡国的岁月。姜齐与田齐、晋与曲沃分层排列。赵、燕的余部延续到前222年，卫延续到前209年，超出图幅。')):'')+
+  detailGroup('比较与保存',prose('点击国名旁的“钉”固定该行。把常看的政权和年代保存为研究组合，可在浏览器里再次打开，也能导出到其他设备。'))+
+  detailGroup('参考资料',links(D.sources)));
+}
 
 function openDetailKey(key){
  if(key.startsWith('person:'))showPerson(key.slice(7));else if(key.startsWith('ruler:'))showRuler(key.slice(6));else if(key.startsWith('country:'))showState(key.slice(8));else if(key.startsWith('event:'))showEvent(key.slice(6));else if(key.startsWith('cluster:')){const events=key.slice(8).split(',').map(historyService.event);show('密集事件 · 按年代展开','<h3 class="detailTitle">'+events.length+'条事件</h3>'+eventList(events),key);}else openSearchResult(key);
@@ -3088,12 +3122,12 @@ $('.periods').innerHTML='<button data-period="all" class="active">全景</button
  const initialDate=Zhou.Time.decode(timelineBounds.cursor);
  $('#yearEra').value=initialDate.era;$('#year').value=initialDate.year;$('#year').min=1;
  const topicId=D.datasetId||D.timeline?.topic||'zhou';
- const brand=Zhou.Branding?.resolve(D,topicId)||{logoChar:isZhouTopic?'周':'史',title:D.title||'历史对照图',subtitle:timelinePeriods.map(p=>p.name).join(' · '),slogan:'同一时刻，政权之间。',intro:'点击君主、人物与事件阅读生平和史源。',statusLabel:'ⓘ 资料状态：原典与年表整理 · 异说可展开核对'};
+ const brand=Zhou.Branding?.resolve(D,topicId)||{logoChar:isZhouTopic?'周':'史',title:D.title||'历史对照图',subtitle:timelinePeriods.map(p=>p.name).join(' · '),slogan:'同一时刻，政权之间。',intro:'点击君主、人物与事件阅读生平和史源。',statusLabel:'读图与史源'};
  document.title=brand.title;
  for(const [selector,text] of [['#logoChar',brand.logoChar],['#siteTitle',brand.title],['#siteSubtitle',brand.subtitle],['#siteSlogan',brand.slogan],['#siteIntro',brand.intro],['#dataStatusLabel',brand.statusLabel]]){const node=$(selector);if(node)node.textContent=text;}
  $('.brand h1').textContent=brand.title;$('.intro p').textContent=brand.intro;
- $('.workspace').setAttribute?.('aria-label',brand.title+'时间线');
- $('.searchHelp').textContent='按名称匹配，↑/↓ 选择结果，Enter 打开详情；全站范围包含本专题未选政权。简介中的提及会单独标注。';
+ $('.workspace').setAttribute?.('aria-label',brand.title);
+ $('.searchHelp').textContent='用 ↑ ↓ 选中条目，按 Enter 阅读。搜索范围可切换到已选政权。';
  if($('#reportDataError')&&typeof URLSearchParams==='function'){
   const topicName=Zhou.Branding.topicName(D.catalog?.find(t=>t.id===topicId)||{id:topicId,name:({'zhou':'周朝'}[topicId])});
   const params=new URLSearchParams({template:'data-correction.yml',topic:topicName,reference_year:fmt(timelineBounds.cursor)});

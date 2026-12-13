@@ -147,7 +147,7 @@ for(const [name,mutate,message] of invalid) test(name,()=>{const a=qinHan();muta
 // property, not just event shape. Endpoints must never leak into point events.
 test('旧点事件的完整编译JSON逐字节保持兼容且不添加区间字段',()=>{
   const hashes = {
-    'atlas.json':'6f26c95db782587ffe8784fe6ef370a49655d3995bc335f9f2b6316e5ad5795e',
+    'atlas.json':'c0e52094faad4f06608f37d2ec86571a4cd7615d68f56c6b1f15cdcfc3386d23',
     'examples/qin-han.json':'c248784599a195e65d1e90406f4d4cfdf5f1f6189a8dd8017c0fd67b837f2334',
     'examples/three-kingdoms.json':'4e41f8084c06b68818b2c3256064bbc5b7daf0c4771389caada1fecfcf5694f0'
   };

@@ -39,7 +39,7 @@
   listen(nav,'keydown',e=>{const index=links.indexOf(doc.activeElement);if(index<0)return;let next;if(e.key==='ArrowRight')next=Math.min(links.length-1,index+1);else if(e.key==='ArrowLeft')next=Math.max(0,index-1);else if(e.key==='Home')next=0;else if(e.key==='End')next=links.length-1;else return;e.preventDefault();links[next].focus({preventScroll:true});links[next].scrollIntoView({block:'nearest',inline:'nearest'});});
   const steps=[
    {target:'.zooms',title:'1 / 3 · 拖动与缩放时间轴',text:'用＋、−调整时间跨度，用“全景”查看整个专题。触屏可单指拖动、双指缩放；鼠标可拖动空白画布。'},
-   {target:'#viewport',title:'2 / 3 · 点击条带阅读史源',text:'点击君主或事件阅读详情，也可从“重点人物”进入本专题画廊。空白表示尚未收录，不代表没有历史。'},
+   {target:'#viewport',title:'2 / 3 · 读人物与事件',text:'点君主看生平，点事件看始末。想跟着一个人读下去，可以打开“人物”。'},
    {target:'.cursorHandle',title:'3 / 3 · 移动同年参考线',text:'拖动金色年份手柄，或点击工具栏年份输入定位。键盘左右键逐年调整；更多工具统一收纳在“视图设置”。'}
   ];let step=0,highlight=null;
   function clear(){if(highlight){highlight.classList.remove('onboardingTarget');highlight.removeAttribute('aria-describedby');highlight=null;}}

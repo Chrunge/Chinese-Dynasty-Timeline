@@ -40,7 +40,7 @@ test('采用区间与所有原异说分卡，保留说明/来源并转义HTML；
  const before=JSON.stringify(record);
  app.run(`globalThis.chronologyFixture=${before};Object.freeze(chronologyFixture.dating.alternatives[0].sources);Object.freeze(chronologyFixture.dating.alternatives[0]);Object.freeze(chronologyFixture.dating.alternatives);Object.freeze(chronologyFixture.dating);Object.freeze(chronologyFixture);`);
  const html=app.run('chronologyDatingDetails(chronologyFixture)');
- assert.equal(app.run('JSON.stringify(chronologyFixture)'),before);assert.match(html,/本图采用的图示定位/);assert.match(html,/前1年—公元1年/);assert.match(html,/旧资料尚不足双口径对照/);
+ assert.equal(app.run('JSON.stringify(chronologyFixture)'),before);assert.match(html,/时间线采用/);assert.match(html,/前1年—公元1年/);assert.match(html,/沿用原表/);
  assert.equal((html.match(/class="chronologyAlternative"/g)||[]).length,1);
  assert.match(html,/仅有的旧说 &lt;A&gt;/);assert.match(html,/原说明 &lt;核查&gt;/);assert.doesNotMatch(html,/<script>/);
  assert.match(html,/<a href="https:\/\/example.test\/source" target="_blank" rel="noopener noreferrer">原始来源/);
@@ -70,11 +70,11 @@ test('实际君主、事件、政权详情均保留所有原异说与史源，�
  }
 });
 
-test('周朝原典措辞和既有长平事件全文基线不变，跳转文案为可见原生按钮值',async()=>{
- const app=bootSource(await data()),fixture=JSON.parse(fs.readFileSync(path.join(root,'tests/fixtures/zhou-baseline.json'),'utf8'));
+test('长平事件先叙事后列史源，跳转文案为可见原生按钮值',async()=>{
+ const app=bootSource(await data()),fixture=JSON.parse(fs.readFileSync(path.join(root,'tests/fixtures/zhou-reading-copy.json'),'utf8'));
  app.run("showEvent('e91')");const html=app.el('#detailBody').innerHTML;
- assert.equal(text(html),fixture.expected.shares[1].detailText);
- assert.match(html,/原典提供记载，公元前年份由纪年表换算；有异说时分别列明。/);
+ assert.equal(text(html),fixture.shares[1]);
+ assert(html.indexOf('上党')<html.indexOf('id="detail-dating"'));assert.match(html,/史料出处/);
  assert.match(html,/value="纪年与异说"/);assert.match(html,/value="史源核查"/);
  assert.match(html,/aria-label="跳至史源核查"/);assert.doesNotMatch(html,/type="hidden"/);
 });
@@ -86,14 +86,14 @@ test('原生秦汉事件在公元1年仍按零坐标显示采用与跨公元异�
  event.dating={level:'disputed',reason:'测试展示边界，不修订史实',reviewStatus:'legacy',alternatives:[{label:'已有范围',start:1,end:0,explanation:'跨公元范围展示',sources:event.sources}]};
  const app=bootSource(model);app.run("showEvent('exqh-event-ping-accession')");const html=app.el('#detailBody').innerHTML;
  assert.match(html,/class="chronologyDate">公元1年/);assert.match(html,/前1年—公元1年/);assert.doesNotMatch(html,/公元前年份由纪年表换算|前0年|公元0年/);
- assert.match(html,/年代由采用的纪年表换算/);assert.equal(app.run('appState.conditions.cursor'),0);
+ assert.match(html,/史料出处/);assert.equal(app.run('appState.conditions.cursor'),0);
  for(const s of event.sources)assert(html.includes(app.run(`escapeHTML(${JSON.stringify(s.url)})`)));
 });
 
 test('未定年链条保持原序/稳定ID和既有详情路由，序号不是定年位置',async()=>{
  const model=await data(),app=bootSource(model),state=model.states.find(s=>s.id==='jin'),before=JSON.stringify(state.undated);
  app.run("showState('jin')");const html=app.el('#detailBody').innerHTML;
- assert.match(html,/id="undated-lineage" tabindex="-1"/);assert.match(html,/序号不是定年位置/);
+ assert.match(html,/id="undated-lineage" tabindex="-1"/);assert.match(html,/按世系排列，在位起讫未详/);
  const ids=[...html.matchAll(/data-undated-id="([^"]+)"/g)].map(m=>m[1]);assert.deepEqual(ids,state.undated.map(r=>r.id));
  for(const r of state.undated){assert(html.includes('data-id="undated:'+r.id+'"'));assert(html.includes(r.name));}
  assert.equal(JSON.stringify(state.undated),before);

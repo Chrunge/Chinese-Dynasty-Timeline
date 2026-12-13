@@ -28,8 +28,8 @@ try{
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
    assert.equal(await page.locator('.workspace').isVisible(),false);
    assert.match(await page.locator('.noScriptReading').innerText(),/定＝较确定，推＝推定，异＝存在异说/);
-   assert.match(await page.locator('.noScriptReading').innerText(),/不推造年份/);
-   if(topic.id!=='zhou')assert.match(await page.locator('.noScriptReading').innerText(),/未联网核验史实/);
+   assert.match(await page.locator('.noScriptReading').innerText(),/年代未详的君主按世系列在各国年表后/);
+   assert.doesNotMatch(await page.locator('.noScriptReading').innerText(),/未联网核验史实|跨期共用|复用.+ID|\.json|泳道/);
    await page.screenshot({path:resolve(out,topic.id+'-'+width+'-noscript.png')});
    results.push({topic:topic.id,width,mode:'noscript',status:'pass'});
   }finally{await staticContext.close();}

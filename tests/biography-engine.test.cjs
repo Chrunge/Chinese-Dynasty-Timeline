@@ -110,24 +110,18 @@ test('「左图右传」沉浸式传记档案视图抽屉与分章联动', () =>
 
   const bodyHtml = el('#detailBody').innerHTML;
 
-  // 1. 顶部铭牌区
-  assert(bodyHtml.includes('bioHeraldry'), '应渲染 bioHeraldry 顶部铭牌区');
-  assert(bodyHtml.includes('bioBadge goldBadge'), '应展示金色人物标签徽章');
-  assert(bodyHtml.includes('bioBadge motifBadge'), '应展示母题分类标签');
-  assert(bodyHtml.includes('bioLifespan'), '应展示生卒享年');
-  assert(bodyHtml.includes('bioMonarchChain'), '应展示历仕君主徽章链');
-  assert(bodyHtml.includes('data-action="focusRuler"'), '君主徽章应具备 focusRuler 交互');
-
-  // 2. 核心看点导读框
-  assert(bodyHtml.includes('bioQuoteCard'), '应渲染古籍引文风格导读框');
-  assert(bodyHtml.includes('【核心戏剧冲突与历史高潮】'), '应包含核心戏剧冲突');
-  assert(bodyHtml.includes('【历仕帝王与跨政权轨迹】'), '应包含历仕帝王轨迹');
-
-  // 3. 分章叙事流
-  assert(bodyHtml.includes('bioChapterFlow'), '应渲染分章时间轴叙事流');
-  assert(bodyHtml.includes('第 1 章'), '应包含第 1 章');
-  assert(bodyHtml.includes('第 5 章'), '应包含第 5 章');
-  assert(bodyHtml.includes('data-action="bioChapter"'), '各章应具备联动时间轴 action');
+  const person=D.people.find(p=>p.id==='person-033');
+  assert(bodyHtml.includes(person.biographyPlan.lifespan));
+  assert(bodyHtml.includes(person.summary));
+  assert(bodyHtml.indexOf(person.summary)<bodyHtml.indexOf('bioChapterFlow'));
+  assert.doesNotMatch(bodyHtml,/核心戏剧冲突|立传规划|篇幅|核心入选人物|人物矩阵|bioBadge/);
+  assert(bodyHtml.includes('data-action="focusRuler"'));
+  assert(bodyHtml.includes('data-action="bioChapter"'));
+  for(const ch of person.biographyPlan.chapters){
+    assert(bodyHtml.includes(ch.title));
+    assert(bodyHtml.includes('data-chapter-no="'+ch.chapterNo+'"'));
+    assert.equal(bodyHtml.split(ch.summary).length,2,'章节正文只出现一次');
+  }
 
   // 测试点击第 2 章（前356年 第一次变法）联动
   action('bioChapter', '356:qin:2');
