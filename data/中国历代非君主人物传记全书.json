@@ -577,7 +577,7 @@
                 "title": "周公东征",
                 "year": {
                   "era": "BCE",
-                  "year": 1046
+                  "year": 1042
                 },
                 "polityId": "zhou",
                 "kind": "military",
@@ -590,7 +590,7 @@
                 "title": "营建洛邑",
                 "year": {
                   "era": "BCE",
-                  "year": 1046
+                  "year": 1038
                 },
                 "polityId": "zhou",
                 "kind": "politics",
@@ -603,7 +603,7 @@
                 "title": "还政成王",
                 "year": {
                   "era": "BCE",
-                  "year": 1046
+                  "year": 1035
                 },
                 "polityId": "zhou",
                 "kind": "politics",
@@ -667,7 +667,7 @@
               "approx": true,
               "year": {
                 "era": "BCE",
-                "year": 1046
+                "year": 1042
               },
               "sourceIds": [
                 "source-010",
@@ -686,7 +686,7 @@
               "approx": true,
               "year": {
                 "era": "BCE",
-                "year": 1046
+                "year": 1038
               },
               "sourceIds": [
                 "source-010",
@@ -705,7 +705,7 @@
               "approx": true,
               "year": {
                 "era": "BCE",
-                "year": 1046
+                "year": 1035
               },
               "sourceIds": [
                 "source-010",
@@ -983,7 +983,7 @@
                 "title": "渭水遇文王",
                 "year": {
                   "era": "BCE",
-                  "year": 1046
+                  "year": 1056
                 },
                 "polityId": "zhou",
                 "kind": "origin",
@@ -1086,7 +1086,7 @@
               "approx": true,
               "year": {
                 "era": "BCE",
-                "year": 1046
+                "year": 1056
               },
               "sourceIds": [
                 "source-021",
@@ -1714,7 +1714,6 @@
                 "kind": "politics",
                 "kindLabel": "吕氏春秋",
                 "approx": false,
-                "eventId": "e96",
                 "summary": "前247年十三岁的秦王政即位，尊吕不韦为相邦、号“仲父”；招揽天下宾客三千人，集儒、墨、道、法、阴阳诸家精粹编成二十余万言《吕氏春秋》，布于咸阳城门悬赏千金无人能改一字。"
               },
               {
@@ -1836,9 +1835,7 @@
               "sourceIds": [
                 "source-018",
                 "zhou-source-shiji-085"
-              ],
-              "eventId": "e96",
-              "yearFromEvent": true
+              ]
             },
             {
               "id": "person-042-stage-04",
@@ -1935,12 +1932,12 @@
                 "title": "沙丘之变",
                 "year": {
                   "era": "BCE",
-                  "year": 221
+                  "year": 210
                 },
                 "polityId": "qin",
                 "kind": "politics",
                 "kindLabel": "沙丘易诏",
-                "approx": true,
+                "approx": false,
                 "summary": "（详载于秦汉卷前210年节点）随秦始皇东巡至沙丘平台，始皇暴崩，李斯在赵高以蒙恬夺相位的恐吓利诱下违背本心，秘不发丧、篡改遗诏赐死扶苏与蒙恬，拥立胡亥为秦二世。"
               },
               {
@@ -1948,12 +1945,12 @@
                 "title": "李斯之死",
                 "year": {
                   "era": "BCE",
-                  "year": 221
+                  "year": 208
                 },
                 "polityId": "qin",
                 "kind": "death",
                 "kindLabel": "上蔡黄犬",
-                "approx": true,
+                "approx": false,
                 "summary": "（详载于秦汉卷前208年节点）秦末大起义爆发后为保相位阿顺二世行督责之术，终遭赵高诬陷与长子李由谋反，受五刑屈打成招，前208年与次子同赴咸阳刑场腰斩，临刑仰天长叹“吾欲与若复牵黄犬俱出上蔡东门逐狡兔，岂可得乎”。"
               }
             ]
@@ -2049,10 +2046,10 @@
               "kindLabel": "沙丘易诏",
               "label": "第4章·沙丘之变",
               "text": "（详载于秦汉卷前210年节点）随秦始皇东巡至沙丘平台，始皇暴崩，李斯在赵高以蒙恬夺相位的恐吓利诱下违背本心，秘不发丧、篡改遗诏赐死扶苏与蒙恬，拥立胡亥为秦二世。",
-              "approx": true,
+              "approx": false,
               "year": {
                 "era": "BCE",
-                "year": 221
+                "year": 210
               },
               "sourceIds": [
                 "source-020",
@@ -2068,10 +2065,10 @@
               "kindLabel": "上蔡黄犬",
               "label": "第5章·李斯之死",
               "text": "（详载于秦汉卷前208年节点）秦末大起义爆发后为保相位阿顺二世行督责之术，终遭赵高诬陷与长子李由谋反，受五刑屈打成招，前208年与次子同赴咸阳刑场腰斩，临刑仰天长叹“吾欲与若复牵黄犬俱出上蔡东门逐狡兔，岂可得乎”。",
-              "approx": true,
+              "approx": false,
               "year": {
                 "era": "BCE",
-                "year": 221
+                "year": 208
               },
               "sourceIds": [
                 "source-020",
@@ -2146,7 +2143,8 @@
                 "kind": "politics",
                 "kindLabel": "去魏奔楚",
                 "approx": true,
-                "summary": "魏武侯泛舟西河赞山河之固，吴起直言“在德不在险”；魏相公叔设连环计离间武侯与吴起，吴起含泪告别西河奔楚。"
+                "summary": "魏武侯泛舟西河赞山河之固，吴起直言“在德不在险”；魏相公叔设连环计离间武侯与吴起，吴起含泪告别西河奔楚。",
+                "eventId": "e63"
               },
               {
                 "chapterNo": 4,
@@ -2159,7 +2157,6 @@
                 "kind": "death",
                 "kindLabel": "伏尸反杀",
                 "approx": false,
-                "eventId": "e63",
                 "summary": "获楚悼王拜为令尹，铁腕裁撤冗官、剥夺传三代以上封君爵禄以抚养战斗之士；前381年楚悼王刚死，楚国贵戚围攻，吴起奔伏于悼王遗体之上受乱箭身亡，楚肃王即位后按律尽诛射中王尸的七十余家贵族。"
               }
             ]
@@ -2272,7 +2269,9 @@
               "sourceIds": [
                 "source-024",
                 "zhou-source-shiji-065"
-              ]
+              ],
+              "eventId": "e63",
+              "yearFromEvent": true
             },
             {
               "id": "person-051-stage-04",
@@ -2291,9 +2290,7 @@
               "sourceIds": [
                 "source-024",
                 "zhou-source-shiji-065"
-              ],
-              "eventId": "e63",
-              "yearFromEvent": true
+              ]
             }
           ],
           "sources": [
@@ -2363,7 +2360,8 @@
                 "kind": "exile",
                 "kindLabel": "流放江南",
                 "approx": false,
-                "summary": "前299年苦谏怀王勿赴武关之会未果，怀王被秦扣留客死咸阳；楚顷襄王立，以子兰为令尹，屈原痛斥子兰劝怀王入秦之罪，被放逐至沅、湘江南之地，写下《天问》《九歌》《涉江》。"
+                "summary": "前299年苦谏怀王勿赴武关之会未果，怀王被秦扣留客死咸阳；楚顷襄王立，以子兰为令尹，屈原痛斥子兰劝怀王入秦之罪，被放逐至沅、湘江南之地，写下《天问》《九歌》《涉江》。",
+                "eventId": "e85"
               },
               {
                 "chapterNo": 4,
@@ -2376,7 +2374,7 @@
                 "kind": "death",
                 "kindLabel": "自沉汨罗",
                 "approx": false,
-                "eventId": "e85",
+                "eventId": "e90",
                 "summary": "前278年秦大良造白起攻破楚都郢城、烧夷陵先王墓，楚室东迁陈城；屈原披发行吟江畔，与渔父留下“举世皆浊我独清”的千古对话，作《哀郢》《怀沙》后于五月五日怀石自沉汨罗江。"
               }
             ]
@@ -2465,7 +2463,9 @@
               "sourceIds": [
                 "source-029",
                 "zhou-source-shiji-084"
-              ]
+              ],
+              "eventId": "e85",
+              "yearFromEvent": true
             },
             {
               "id": "person-053-stage-04",
@@ -2485,7 +2485,7 @@
                 "source-029",
                 "zhou-source-shiji-084"
               ],
-              "eventId": "e85",
+              "eventId": "e90",
               "yearFromEvent": true
             }
           ],
@@ -2527,10 +2527,9 @@
                   "year": 522
                 },
                 "polityId": "lu",
-                "kind": "birth",
+                "kind": "service",
                 "kindLabel": "创办私学",
                 "approx": true,
-                "eventId": "e35",
                 "summary": "孔子年轻时曾为鲁国季氏管理仓库和牲畜，后来收徒讲学。他的学生来自不同的家庭。"
               },
               {
@@ -2684,7 +2683,7 @@
               "personId": "person-099",
               "polityId": "lu",
               "sequence": 1,
-              "kind": "birth",
+              "kind": "service",
               "kindLabel": "创办私学",
               "label": "第1章·早年在鲁国任职、授徒",
               "text": "孔子年轻时曾为鲁国季氏管理仓库和牲畜，后来收徒讲学。他的学生来自不同的家庭。",
@@ -2696,9 +2695,7 @@
               "sourceIds": [
                 "source-036",
                 "zhou-source-shiji-047"
-              ],
-              "eventId": "e35",
-              "yearFromEvent": true
+              ]
             },
             {
               "id": "person-099-stage-02",

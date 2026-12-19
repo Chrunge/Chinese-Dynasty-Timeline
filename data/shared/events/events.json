@@ -1,0 +1,580 @@
+{
+  "groups": [
+    {
+      "id": "west/e9",
+      "refs": [
+        "west/e9",
+        "spring/e9"
+      ]
+    },
+    {
+      "id": "war/e104",
+      "refs": [
+        "war/e104",
+        "qin-han/qh-event-07-unification"
+      ]
+    },
+    {
+      "id": "qin-han/dong-qh-100-ce190",
+      "refs": [
+        "qin-han/dong-qh-100-ce190",
+        "three-kingdoms/tk-event-01-dongzhuo"
+      ]
+    },
+    {
+      "id": "qin-han/dong-qh-033-ce196",
+      "refs": [
+        "qin-han/dong-qh-033-ce196",
+        "three-kingdoms/tk-event-02-xudu-tuntian"
+      ]
+    },
+    {
+      "id": "qin-han/cao-qh-034-ce200",
+      "refs": [
+        "qin-han/cao-qh-034-ce200",
+        "three-kingdoms/tk-event-04-guandu"
+      ]
+    },
+    {
+      "id": "qin-han/liu-qh-067-ce208",
+      "refs": [
+        "qin-han/liu-qh-067-ce208",
+        "three-kingdoms/tk-event-06-chibi"
+      ]
+    },
+    {
+      "id": "qin-han/liu-qh-071-ce214",
+      "refs": [
+        "qin-han/liu-qh-071-ce214",
+        "three-kingdoms/tk-event-07-liubei-yizhou"
+      ]
+    },
+    {
+      "id": "qin-han/liu-qh-049-ce219",
+      "refs": [
+        "qin-han/liu-qh-049-ce219",
+        "three-kingdoms/tk-event-08-hanzhong-jingzhou"
+      ]
+    },
+    {
+      "id": "qin-han/qh-event-32-dongzhuo-fall",
+      "refs": [
+        "qin-han/qh-event-32-dongzhuo-fall",
+        "three-kingdoms/tk-event-10-wei-establishment"
+      ]
+    },
+    {
+      "id": "three-kingdoms/tk-event-22-jin-establishment",
+      "refs": [
+        "three-kingdoms/tk-event-22-jin-establishment",
+        "wei-jin-nan-bei/wj-event-01-westernjin-founding"
+      ]
+    },
+    {
+      "id": "three-kingdoms/tk-event-23-jin-conquers-wu",
+      "refs": [
+        "three-kingdoms/tk-event-23-jin-conquers-wu",
+        "wei-jin-nan-bei/wj-event-02-conquest-of-wu"
+      ]
+    },
+    {
+      "id": "wei-jin-nan-bei/wei-jin-nan-bei-581-2",
+      "refs": [
+        "wei-jin-nan-bei/wei-jin-nan-bei-581-2",
+        "sui-tang/st-event-01-sui-founding-institutions"
+      ]
+    },
+    {
+      "id": "wei-jin-nan-bei/wj-event-21-sui-conquest-of-chen",
+      "refs": [
+        "wei-jin-nan-bei/wj-event-21-sui-conquest-of-chen",
+        "sui-tang/st-event-02-sui-conquest-of-chen"
+      ]
+    },
+    {
+      "id": "sui-tang/sui-tang-907-82",
+      "refs": [
+        "sui-tang/sui-tang-907-82",
+        "five-dynasties/wd-event-01-yang-wu-zhu-wen-liang"
+      ]
+    },
+    {
+      "id": "five-dynasties/five-dynasties-916-136",
+      "refs": [
+        "five-dynasties/five-dynasties-916-136",
+        "liao-jin-song/sl-event-01-abaoji-khitan-dual-system"
+      ]
+    },
+    {
+      "id": "five-dynasties/five-dynasties-938-131",
+      "refs": [
+        "five-dynasties/five-dynasties-938-131",
+        "liao-jin-song/liao-jin-song-938-131"
+      ]
+    },
+    {
+      "id": "five-dynasties/five-dynasties-960-124",
+      "refs": [
+        "five-dynasties/five-dynasties-960-124",
+        "liao-jin-song/sl-event-02-chenqiao-cup-wine-unification"
+      ]
+    },
+    {
+      "id": "five-dynasties/wd-event-07-chenqiao-song-end-ten-kingdoms",
+      "refs": [
+        "five-dynasties/wd-event-07-chenqiao-song-end-ten-kingdoms",
+        "liao-jin-song/liao-jin-song-979-33"
+      ]
+    },
+    {
+      "id": "liao-jin-song/liao-jin-song-1206-159",
+      "refs": [
+        "liao-jin-song/liao-jin-song-1206-159",
+        "yuan/yuan-event-01-temujin-kurultai-yassa"
+      ]
+    },
+    {
+      "id": "liao-jin-song/liao-jin-song-1227-103",
+      "refs": [
+        "liao-jin-song/liao-jin-song-1227-103",
+        "yuan/yuan-1227-g38io6ios"
+      ]
+    },
+    {
+      "id": "liao-jin-song/sl-event-11-mongol-conquer-xia-jin",
+      "refs": [
+        "liao-jin-song/sl-event-11-mongol-conquer-xia-jin",
+        "yuan/yuan-event-02-ogedei-chucai-conquer-jin"
+      ]
+    },
+    {
+      "id": "liao-jin-song/liao-jin-song-1253-114",
+      "refs": [
+        "liao-jin-song/liao-jin-song-1253-114",
+        "yuan/yuan-1253-hlzmx2k5q"
+      ]
+    },
+    {
+      "id": "liao-jin-song/liao-jin-song-1259-147",
+      "refs": [
+        "liao-jin-song/liao-jin-song-1259-147",
+        "yuan/yuan-event-03-liangzhou-dali-diaoyucheng"
+      ]
+    },
+    {
+      "id": "liao-jin-song/liao-jin-song-1260-150",
+      "refs": [
+        "liao-jin-song/liao-jin-song-1260-150",
+        "yuan/yuan-1260-feysn1"
+      ]
+    },
+    {
+      "id": "liao-jin-song/liao-jin-song-1267-133",
+      "refs": [
+        "liao-jin-song/liao-jin-song-1267-133",
+        "yuan/yuan-1267-mhhfjgg1v"
+      ]
+    },
+    {
+      "id": "liao-jin-song/liao-jin-song-1271-133",
+      "refs": [
+        "liao-jin-song/liao-jin-song-1271-133",
+        "yuan/yuan-event-04-kublai-found-yuan-unification"
+      ]
+    },
+    {
+      "id": "liao-jin-song/liao-jin-song-1273-16",
+      "refs": [
+        "liao-jin-song/liao-jin-song-1273-16",
+        "yuan/yuan-1273-r44to3"
+      ]
+    },
+    {
+      "id": "liao-jin-song/liao-jin-song-1276-84",
+      "refs": [
+        "liao-jin-song/liao-jin-song-1276-84",
+        "yuan/yuan-1276-fg4i2x"
+      ]
+    },
+    {
+      "id": "liao-jin-song/sl-event-12-diaoyucheng-xiangyang-yashan",
+      "refs": [
+        "liao-jin-song/sl-event-12-diaoyucheng-xiangyang-yashan",
+        "yuan/yuan-1279-idyi9d"
+      ]
+    },
+    {
+      "id": "yuan/yuan-1368-iokhm1k5q",
+      "refs": [
+        "yuan/yuan-1368-iokhm1k5q",
+        "ming/ming-event-01-hongwu-founding-abolish-chancellor"
+      ]
+    },
+    {
+      "id": "ming/ming-1616-rxnh6mtofjih",
+      "refs": [
+        "ming/ming-1616-rxnh6mtofjih",
+        "qing/qing-1616-rxnh6mtofjih"
+      ]
+    },
+    {
+      "id": "ming/ming-1619-q3si6slle",
+      "refs": [
+        "ming/ming-1619-q3si6slle",
+        "qing/qing-1619-q3si6slle"
+      ]
+    },
+    {
+      "id": "ming/ming-1642-tgmiji",
+      "refs": [
+        "ming/ming-1642-tgmiji",
+        "qing/qing-1642-tgmiji"
+      ]
+    },
+    {
+      "id": "ming/ming-1644-i9dlmfg37",
+      "refs": [
+        "ming/ming-1644-i9dlmfg37",
+        "qing/qing-event-02-shanhaiguan-conquest"
+      ]
+    },
+    {
+      "id": "ming/ming-1645-jfwijik5q",
+      "refs": [
+        "ming/ming-1645-jfwijik5q",
+        "qing/qing-1645-jfwijik5q"
+      ]
+    },
+    {
+      "id": "ming/ming-event-09-southern-ming-zheng-taiwan",
+      "refs": [
+        "ming/ming-event-09-southern-ming-zheng-taiwan",
+        "qing/qing-1662-i2xinn"
+      ]
+    },
+    {
+      "id": "ming/ming-1683-m1alsm",
+      "refs": [
+        "ming/ming-1683-m1alsm",
+        "qing/qing-event-03-kangxi-sanfan-taiwan-nerchinsk"
+      ]
+    }
+  ],
+  "details": {
+    "qin-han/cao-qh-034-ce200": {
+      "people": [
+        "tk-person-cao-cao",
+        "tk-person-yuan-shao"
+      ]
+    },
+    "qin-han/liu-qh-067-ce208": {
+      "people": [
+        "tk-person-cao-cao",
+        "tk-person-liu-bei",
+        "tk-person-zhou-yu",
+        "tk-person-sun-quan"
+      ]
+    },
+    "qin-han/liu-qh-071-ce214": {
+      "people": [
+        "tk-person-liu-bei"
+      ]
+    },
+    "qin-han/liu-qh-049-ce219": {
+      "people": [
+        "tk-person-liu-bei",
+        "tk-person-cao-cao"
+      ]
+    },
+    "qin-han/qh-event-32-dongzhuo-fall": {
+      "people": [
+        "tk-person-cao-pi",
+        "qh-person-liu-xie"
+      ]
+    },
+    "three-kingdoms/tk-event-05-longzhong": {
+      "people": [
+        "tk-person-liu-bei",
+        "tk-person-zhuge-liang"
+      ]
+    },
+    "three-kingdoms/tk-event-14-baidicheng": {
+      "people": [
+        "tk-person-liu-bei",
+        "tk-person-zhuge-liang"
+      ]
+    },
+    "three-kingdoms/tk-event-15-zhuge-beifa": {
+      "people": [
+        "tk-person-zhuge-liang",
+        "map-ma-su"
+      ]
+    },
+    "sui-tang/st-event-12-talas-an-shi-rebellion": {
+      "people": [
+        "st-person-an-lushan"
+      ]
+    },
+    "sui-tang/sui-tang-756-105": {
+      "people": [
+        "st-person-li-longji"
+      ]
+    },
+    "sui-tang/sui-tang-756-102": {
+      "people": [
+        "st-person-li-heng"
+      ]
+    },
+    "sui-tang/sui-tang-757-4": {
+      "people": [
+        "st-person-guo-ziyi"
+      ]
+    },
+    "liao-jin-song/liao-jin-song-1140-145": {
+      "people": [
+        "sl-person-yue-fei",
+        "sl-person-wanyan-zongbi"
+      ]
+    },
+    "qin-han/qh-event-19-zhangqian": {
+      "people": [
+        "qh-person-zhang-qian"
+      ]
+    },
+    "qin-han/hexi-qh-086-bce121": {
+      "people": [
+        "qh-person-huo-qubing"
+      ]
+    },
+    "qin-han/ban-qh-094-ce91": {
+      "people": [
+        "qh-person-ban-chao"
+      ]
+    },
+    "ming/ming-1508-vixh8a": {
+      "people": [
+        "ymq-person-wang-shouren"
+      ]
+    },
+    "qing/qing-1839-qj2tm0": {
+      "people": [
+        "ymq-person-lin-zexu"
+      ],
+      "date": {
+        "calendar": "gregorian",
+        "from": "1839-06-03",
+        "to": "1839-06-25"
+      }
+    },
+    "ming/ming-event-03-zheng-he-seven-voyages": {
+      "people": [
+        "ymq-person-zheng-he"
+      ]
+    },
+    "ming/ming-1561-gkwiji": {
+      "people": [
+        "ymq-person-qi-jiguang"
+      ]
+    },
+    "qing/qing-event-09-jiawu-wuxu-xinhai-abdication": {
+      "people": [
+        "ymq-person-puyi",
+        "map-longyu"
+      ],
+      "date": {
+        "calendar": "gregorian",
+        "from": "1912-02-12"
+      }
+    },
+    "qing/qing-1912-ssxtpxios": {
+      "people": [
+        "map-sun-wen"
+      ],
+      "date": {
+        "calendar": "gregorian",
+        "from": "1912-01-01"
+      }
+    },
+    "five-dynasties/five-dynasties-960-124": {
+      "people": [
+        "sl-person-zhao-kuangyin"
+      ]
+    },
+    "three-kingdoms/tk-event-11-shu-establishment": {
+      "people": [
+        "tk-person-liu-bei"
+      ]
+    },
+    "yuan/yuan-1368-iokhm1k5q": {
+      "people": [
+        "ymq-person-zhu-yuanzhang"
+      ]
+    },
+    "ming/ming-1644-i9dlmfg37": {
+      "people": [
+        "qing-person-wu-sangui",
+        "ymq-person-li-zicheng",
+        "ymq-person-dorgon"
+      ]
+    },
+    "ming/ming-1683-m1alsm": {
+      "people": [
+        "qing-person-shi-lang"
+      ]
+    },
+    "qing/qing-1842-ssxtpxnpdhmc": {
+      "date": {
+        "calendar": "gregorian",
+        "from": "1842-08-29"
+      }
+    },
+    "qing/qing-1894-vd0lmf": {
+      "date": {
+        "calendar": "gregorian",
+        "from": "1894-09-17"
+      }
+    },
+    "qing/qing-1895-ui4g37": {
+      "date": {
+        "calendar": "gregorian",
+        "from": "1895-04-17"
+      }
+    },
+    "qing/qing-1898-gevfjg": {
+      "date": {
+        "calendar": "gregorian",
+        "from": "1898-06-11",
+        "to": "1898-09-21"
+      }
+    },
+    "qing/qing-1901-gevfjg": {
+      "date": {
+        "calendar": "gregorian",
+        "from": "1901-09-07"
+      }
+    },
+    "qing/qing-1911-inzijik5q": {
+      "date": {
+        "calendar": "gregorian",
+        "from": "1911-04-27"
+      }
+    },
+    "qing/qing-1911-l7qk5oios": {
+      "date": {
+        "calendar": "gregorian",
+        "from": "1911-10-10"
+      }
+    },
+    "qing/qing-1911-ggnfjg": {
+      "date": {
+        "calendar": "gregorian",
+        "from": "1911-12-02"
+      }
+    },
+    "qing/qing-1911-feylmf": {
+      "date": {
+        "calendar": "gregorian",
+        "from": "1911-12-18"
+      }
+    },
+    "qing/qing-1853-hm1fjg": {
+      "date": {
+        "calendar": "gregorian",
+        "from": "1853-03"
+      }
+    },
+    "qing/qing-1864-hm1fjg": {
+      "date": {
+        "calendar": "gregorian",
+        "from": "1864-07-19"
+      }
+    },
+    "qing/qing-1860-h6uk5qh65": {
+      "date": {
+        "calendar": "gregorian",
+        "from": "1860-10"
+      }
+    },
+    "sui-tang/st-event-08-xuanzang-west-journey": {
+      "people": [
+        "st-person-xuan-zang"
+      ]
+    },
+    "ming/ming-event-05-hongzhi-yangming-daliyi": {
+      "people": [
+        "ymq-person-wang-shouren"
+      ]
+    },
+    "ming/ming-1519-sohto3lsm": {
+      "people": [
+        "ymq-person-wang-shouren"
+      ]
+    },
+    "qin-han/julu-qh-005-bce205": {
+      "people": [
+        "qh-person-xiang-yu",
+        "qh-person-liu-bang"
+      ]
+    },
+    "qin-han/qh-event-14-gaixia": {
+      "people": [
+        "qh-person-liu-bang",
+        "qh-person-xiang-yu",
+        "qh-person-han-xin"
+      ]
+    },
+    "qin-han/xiongnu-qh-019-bce127": {
+      "people": [
+        "qh-person-wei-qing"
+      ]
+    },
+    "qin-han/qh-event-20-mobei": {
+      "people": [
+        "qh-person-huo-qubing"
+      ]
+    },
+    "three-kingdoms/three-kingdoms-227-13": {
+      "people": [
+        "tk-person-zhuge-liang"
+      ]
+    },
+    "three-kingdoms/tk-event-17-wuzhangyuan": {
+      "people": [
+        "tk-person-zhuge-liang",
+        "tk-person-sima-yi"
+      ]
+    },
+    "liao-jin-song/sl-event-09-yue-fei-shaoxing-treaty": {
+      "people": [
+        "sl-person-yue-fei"
+      ]
+    },
+    "liao-jin-song/liao-jin-song-1206-159": {
+      "people": [
+        "ymq-person-temujin"
+      ]
+    },
+    "wei-jin-nan-bei/wj-event-06-eastern-jin-founding": {
+      "people": [
+        "wj-person-sima-rui",
+        "wj-person-wang-dao"
+      ]
+    },
+    "liao-jin-song/sl-event-08-jingkang-southern-song": {
+      "people": [
+        "sl-person-zhao-ji",
+        "sl-person-zhao-huan"
+      ]
+    },
+    "liao-jin-song/liao-jin-song-1127-151": {
+      "people": [
+        "sl-person-zhao-gou"
+      ]
+    },
+    "liao-jin-song/liao-jin-song-1129-84": {
+      "people": [
+        "sl-person-zhao-gou"
+      ]
+    }
+  }
+}

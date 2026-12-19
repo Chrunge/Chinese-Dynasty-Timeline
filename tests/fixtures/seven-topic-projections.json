@@ -1,11 +1,11 @@
 {
-  "description": "Original seven-topic projection locks, catalog excluded. Stage A (2026-10-22) updates only Sui/Tang for Tang + Wu Zhou grouping and explicit Wu Zhou display.label; historical fields and all other hashes remain unchanged.",
+  "description": "生产投影校验值，不含目录和传记。三国卷将孙策的东汉官职标为关联身份。",
   "sha256": {
     "zhou": "c0e52094faad4f06608f37d2ec86571a4cd7615d68f56c6b1f15cdcfc3386d23",
     "qin-han": "557122b7118a0e395ecf6d3ad5a1708883ddb4cbaefb15ae7c61e9619077987e",
-    "three-kingdoms": "a50550130c683f52d017be305fff7bef0c766354046ca516676d4a608e8d5374",
-    "wei-jin-nan-bei": "6e1f16fac780908e832502ad976caea30ce56b360764796c1a1bc8c7dd922ba4",
-    "sui-tang": "f88418e227a71bb768536ef4b0a4f27410d2509caae7893b45a40aae5ef9aac4",
+    "three-kingdoms": "a544a7f20f0f647e0c105fdd3d6c2bce844985267a13a1923fe19f49c789c7c8",
+    "wei-jin-nan-bei": "0757b9ee3547beac8927676632c06a3a52bd00908674fa3d90a613a3e6d2eebd",
+    "sui-tang": "b83dddfa2024280608c9a5cd793a903df8bbf3cc8d5ecbe5307e87ecdacc682e",
     "liao-jin-song": "5d6f17cc53739f89dc4f07098be7d72e0ed6c704414de0a9752b5e78ca9be791",
     "ming": "44e82c1cf6170cd6a3cafc2640ac219837c2e3e051e9661fbd7bf4302542196e"
   }

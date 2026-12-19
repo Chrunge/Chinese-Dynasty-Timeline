@@ -1,0 +1,128 @@
+[
+  {
+    "id": "jinling",
+    "label": "南京城",
+    "sites": [
+      "qh-053",
+      "qh-054",
+      "mg007",
+      "mg008",
+      "mg009",
+      "mg010",
+      "im015",
+      "im027",
+      "im071"
+    ]
+  },
+  {
+    "id": "yanjing",
+    "label": "北京城",
+    "sites": [
+      "qh-023",
+      "mg032",
+      "mg132",
+      "mg133",
+      "im099",
+      "mg134",
+      "im021",
+      "im022",
+      "jicheng",
+      "spring/yan/蓟",
+      "war/yan/蓟"
+    ]
+  },
+  {
+    "id": "changan",
+    "label": "长安城",
+    "sites": [
+      "qh-003",
+      "qh-099",
+      "qh-100",
+      "mg003",
+      "mg004",
+      "mg005",
+      "mg006",
+      "im043"
+    ]
+  },
+  {
+    "id": "luoyang",
+    "label": "洛阳城",
+    "sites": [
+      "qh-004",
+      "mg001",
+      "mg002",
+      "luoyi",
+      "west/zhou/洛邑",
+      "spring/zhou/王城",
+      "spring/zhou/成周",
+      "war/zhou/成周"
+    ]
+  },
+  {
+    "id": "hangzhou",
+    "label": "杭州城",
+    "sites": [
+      "mg080",
+      "mg084",
+      "mg085",
+      "im100"
+    ]
+  },
+  {
+    "id": "chengdu",
+    "label": "成都城",
+    "sites": [
+      "qh-071",
+      "mg013",
+      "im084"
+    ]
+  },
+  {
+    "id": "wuchang",
+    "label": "武汉武昌",
+    "sites": [
+      "mg159",
+      "im018"
+    ]
+  },
+  {
+    "id": "ezhou",
+    "label": "鄂州古武昌",
+    "sites": [
+      "mg019"
+    ]
+  },
+  {
+    "id": "xiakou",
+    "label": "夏口",
+    "sites": [
+      "qh-066",
+      "mg020"
+    ]
+  },
+  {
+    "id": "shangqiu",
+    "label": "商丘应天府",
+    "sites": [
+      "mg073",
+      "mg152"
+    ]
+  },
+  {
+    "id": "chibi",
+    "label": "赤壁古战场",
+    "sites": [
+      "qh-067",
+      "mg038"
+    ]
+  },
+  {
+    "id": "guandu",
+    "label": "官渡古战场",
+    "sites": [
+      "qh-034",
+      "mg037"
+    ]
+  }
+]

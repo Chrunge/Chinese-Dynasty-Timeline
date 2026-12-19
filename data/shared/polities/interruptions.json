@@ -1,0 +1,18 @@
+[
+  {
+    "book": "wei-jin-nan-bei",
+    "id": "western-qin",
+    "lost": 400,
+    "restored": 409,
+    "note": "400年乞伏乾归兵败，降于后秦。409年复称秦王。",
+    "sourceIds": ["wj-source-jinshu-125"]
+  },
+  {
+    "book": "sui-tang",
+    "id": "tang",
+    "lost": 690,
+    "restored": 705,
+    "note": "690年武则天改国号为周，705年神龙政变后复唐。",
+    "sourceIds": ["st-source-jts-06", "st-source-jts-07"]
+  }
+]

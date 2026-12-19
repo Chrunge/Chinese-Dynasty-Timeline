@@ -6,6 +6,8 @@
 
 [中国朝代时间线在线入口](https://chrunge.github.io/Chinese-Dynasty-Timeline/)。个人博客与本项目分别使用域名根路径和项目子路径，独立部署。离线直接打开 dist/index.html；复制或部署时使用完整 dist 目录。
 
+政权、人物、事件、地名、史源与[山河纪年](https://github.com/Chrunge/Chinese-Dynasty-Map-Timeline)共用。本仓库维护[基础资料与跨卷编号](data/shared/README.md)，地图项目维护疆域和专题。两站均可独立离线阅读。
+
 ## 使用
 
 - 在专题栏切换时期，拖动、滚动或缩放时间轴；通过年份输入或时代按钮定位。

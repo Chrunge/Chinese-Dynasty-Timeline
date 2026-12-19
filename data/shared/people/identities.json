@@ -1,0 +1,249 @@
+{
+  "tenures": {
+    "zhou/jin-r18": "map-chonger"
+  },
+  "aliases": {
+    "person-099": [
+      "孔丘",
+      "仲尼"
+    ],
+    "person-033": [
+      "卫鞅",
+      "公孙鞅",
+      "商君"
+    ],
+    "person-105": [
+      "伍员"
+    ],
+    "person-108": [
+      "陶朱公",
+      "鸱夷子皮"
+    ],
+    "tk-person-zhuge-liang": [
+      "孔明",
+      "卧龙"
+    ],
+    "tk-person-cao-cao": [
+      "曹孟德"
+    ],
+    "tk-person-liu-bei": [
+      "刘玄德"
+    ],
+    "tk-person-zhou-yu": [
+      "周公瑾"
+    ],
+    "sl-person-su-shi": [
+      "苏子瞻",
+      "东坡居士"
+    ],
+    "st-person-li-bai": [
+      "李太白",
+      "青莲居士"
+    ],
+    "st-person-du-fu": [
+      "杜子美",
+      "杜工部",
+      "少陵野老"
+    ],
+    "ymq-person-wang-shouren": [
+      "王伯安",
+      "阳明先生"
+    ],
+    "sl-person-yue-fei": [
+      "岳鹏举",
+      "岳武穆"
+    ],
+    "st-person-xuan-zang": [
+      "唐三藏",
+      "三藏法师"
+    ]
+  },
+  "people": {
+    "map-chonger": {
+      "name": "重耳",
+      "aliases": [
+        "晋文公",
+        "公子重耳"
+      ],
+      "topic": "chonger"
+    },
+    "map-sun-wen": {
+      "name": "孙中山",
+      "aliases": [
+        "孙文",
+        "孙逸仙"
+      ],
+      "topic": "Q08"
+    },
+    "map-longyu": {
+      "name": "隆裕太后",
+      "aliases": [
+        "隆裕"
+      ],
+      "topic": "Q08"
+    },
+    "map-xu-xiake": {
+      "name": "徐霞客",
+      "aliases": [
+        "徐弘祖",
+        "振之"
+      ],
+      "topic": "M06",
+      "role": "明代旅行家",
+      "summary": "徐弘祖，字振之，号霞客，江阴人。他在旅途中记录山路、水道和岩洞。现存《徐霞客游记》从1613年的天台之游写起，晚年西南之行所占篇幅尤其多。",
+      "source": "xiake"
+    },
+    "map-ma-su": {
+      "name": "马谡",
+      "aliases": [
+        "幼常"
+      ],
+      "topic": "TK04",
+      "role": "蜀汉参军",
+      "summary": "马谡，字幼常，襄阳宜城人。诸葛亮第一次北伐时，马谡领前锋在街亭与张郃交战，兵败后蜀军退回汉中。",
+      "source": "north"
+    },
+    "map-batu": {
+      "name": "拔都",
+      "aliases": [
+        "巴图"
+      ],
+      "topic": "Y05",
+      "role": "蒙古第二次西征统帅",
+      "summary": "拔都是术赤之子、成吉思汗之孙。窝阔台时期，他率诸王军西征，进攻伏尔加河流域和罗斯诸公国，继而进入中欧。",
+      "source": "mongolbook"
+    },
+    "map-hulagu": {
+      "name": "旭烈兀",
+      "aliases": [
+        "旭烈古"
+      ],
+      "topic": "Y05",
+      "role": "伊利汗国的建立者",
+      "summary": "旭烈兀是拖雷之子、蒙哥与忽必烈的弟弟。他奉蒙哥之命西征，在伊朗和两河流域扩展统治，1258年攻破巴格达。",
+      "source": "ilkhan"
+    },
+    "map-zhang-xun": {
+      "name": "张巡",
+      "aliases": [],
+      "topic": "ST07",
+      "role": "唐代睢阳守将",
+      "summary": "安史之乱中，张巡先守雍丘，后与许远同守睢阳。757年，城中粮尽援绝，张巡在城破后遇害。",
+      "source": "tangcity"
+    }
+  },
+  "parallelStages": [
+    [
+      "xia-shang/xs-act-jiangshang-stage-02",
+      "zhou/person-003-stage-01"
+    ],
+    [
+      "xia-shang/xs-act-jiangshang-stage-03",
+      "zhou/person-003-stage-02"
+    ],
+    [
+      "xia-shang/xs-act-jiangshang-stage-04",
+      "zhou/person-003-stage-03"
+    ],
+    [
+      "zhou/person-001-stage-02",
+      "xia-shang/xs-act-zhougong-stage-02"
+    ],
+    [
+      "zhou/person-001-stage-03",
+      "xia-shang/xs-act-zhougong-stage-03"
+    ],
+    [
+      "zhou/person-001-stage-04",
+      "xia-shang/xs-act-zhougong-stage-04"
+    ],
+    [
+      "zhou/person-033-stage-01",
+      "qin-han/qh-act-shangyang-stage-01"
+    ],
+    [
+      "zhou/person-033-stage-02",
+      "qin-han/qh-act-shangyang-stage-02"
+    ],
+    [
+      "zhou/person-033-stage-03",
+      "qin-han/qh-act-shangyang-stage-03"
+    ],
+    [
+      "zhou/person-033-stage-04",
+      "qin-han/qh-act-shangyang-stage-04"
+    ],
+    [
+      "zhou/person-033-stage-05",
+      "qin-han/qh-act-shangyang-stage-05"
+    ],
+    [
+      "zhou/person-042-stage-02",
+      "qin-han/qh-act-lubuwei-stage-02"
+    ],
+    [
+      "zhou/person-042-stage-03",
+      "qin-han/qh-act-lubuwei-stage-03"
+    ],
+    [
+      "zhou/person-042-stage-04",
+      "qin-han/qh-act-lubuwei-stage-04"
+    ],
+    [
+      "qin-han/qh-act-lisi-stage-01",
+      "zhou/person-043-stage-01"
+    ],
+    [
+      "qin-han/qh-act-lisi-stage-02",
+      "zhou/person-043-stage-02"
+    ],
+    [
+      "qin-han/qh-act-lisi-stage-03",
+      "zhou/person-043-stage-03"
+    ],
+    [
+      "qin-han/qh-act-lisi-stage-04",
+      "zhou/person-043-stage-04"
+    ],
+    [
+      "qin-han/qh-act-lisi-stage-05",
+      "zhou/person-043-stage-05"
+    ],
+    [
+      "three-kingdoms/tk-act-simayi-stage-01",
+      "wei-jin-nan-bei/wj-act-simayi-stage-01"
+    ],
+    [
+      "three-kingdoms/tk-act-simayi-stage-02",
+      "wei-jin-nan-bei/wj-act-simayi-stage-02"
+    ],
+    [
+      "three-kingdoms/tk-act-simayi-stage-03",
+      "wei-jin-nan-bei/wj-act-simayi-stage-03"
+    ],
+    [
+      "three-kingdoms/tk-act-simayi-stage-04",
+      "wei-jin-nan-bei/wj-act-simayi-stage-04"
+    ],
+    [
+      "three-kingdoms/tk-act-simayi-stage-05",
+      "wei-jin-nan-bei/wj-act-simayi-stage-05"
+    ],
+    [
+      "liao-jin-song/sl-act-yelvchucai-stage-01",
+      "yuan/yuan-act-yelvchucai-stage-01"
+    ],
+    [
+      "liao-jin-song/sl-act-yelvchucai-stage-02",
+      "yuan/yuan-act-yelvchucai-stage-02"
+    ],
+    [
+      "liao-jin-song/sl-act-yelvchucai-stage-03",
+      "yuan/yuan-act-yelvchucai-stage-03"
+    ],
+    [
+      "liao-jin-song/sl-act-yelvchucai-stage-04",
+      "yuan/yuan-act-yelvchucai-stage-04"
+    ]
+  ]
+}

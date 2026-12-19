@@ -7,19 +7,20 @@ const personAliases=(name,summary='')=>{const names=[name];for(const title of ['
 const countryAliases=s=>[s.name,s.name+'国',...(s.id==='zhou'?['周朝','周王室','周天子']:s.id==='liang'?['魏','魏国','梁','梁国']:[])];
 const narrativeText=e=>[e.description,...['background','process','result','impact'].map(key=>e.narrative?.[key])].filter(Boolean).join(' ');
 Zhou.createSearch = function(D) {
+ const shared=globalThis.ZhouHistoryIndex;
  const byId=id=>D.states.find(s=>s.id===id);
 function buildSearchIndex(){
  const entries=[];
  for(const s of D.states){
   entries.push({key:'country:'+s.id,type:'country',title:s.name+' · '+(s.id==='zhou'?'周王室':'国家'),aliases:countryAliases(s),states:[s.id],data:s,description:s.region+' '+s.note});
-  for(const r of s.rulers)entries.push({key:'ruler:'+r.id,type:'ruler',title:r.name+(r.person?' · '+r.person:''),aliases:rulerAliases(r),states:[s.id],year:r.start,until:r.end,data:r,description:[r.description,r.biography?.summary].filter(Boolean).join(' ')});
+  for(const r of s.rulers)entries.push({key:'ruler:'+r.id,type:'ruler',title:r.name+(r.person?' · '+r.person:''),aliases:[...rulerAliases(r),...(shared?.tenures?.[(D.datasetId||'zhou')+'/'+r.id]||[])],states:[s.id],year:r.start,until:r.end,data:r,description:[r.description,r.biography?.summary].filter(Boolean).join(' ')});
    s.undated.forEach(r=>entries.push({key:'undated:'+r.id,type:'ruler',title:r.name+(r.person?' · '+r.person:''),aliases:rulerAliases(r),states:[s.id],data:r,undated:true,description:r.known||'在位起讫未定位'}));
  }
  const people=new Map((D.people||[]).map(p=>[p.id,{...p,states:[...(p.states||[])],rulerKeys:[],eventIds:[...(p.relatedEvents||[])]}]));
  for(const s of D.states)for(const r of s.rulers)for(const p of r.ministers||[]){if(!people.has(p.id))people.set(p.id,{...p,states:[],rulerKeys:[],eventIds:[]});const person=people.get(p.id);if(!person.states.includes(s.id))person.states.push(s.id);person.rulerKeys.push('ruler:'+r.id);}
  for(const e of D.events)for(const p of e.participants||[]){if(!people.has(p.id))people.set(p.id,{...p,states:[],rulerKeys:[],eventIds:[]});const person=people.get(p.id);if(!person.states.includes(p.state))person.states.push(p.state);if(!person.eventIds.includes(e.id))person.eventIds.push(e.id);}
- for(const p of people.values()){p.states=[...new Set(p.states)].filter(id=>byId(id));p.rulerKeys=[...new Set(p.rulerKeys)];const event=D.events.find(e=>p.eventIds.includes(e.id)),ruler=entries.find(e=>p.rulerKeys.includes(e.key));entries.push({key:'person:'+p.id,type:'person',title:p.name,aliases:[...personAliases(p.name,p.summary),...(p.aliases||[])],states:p.states,year:event?.year??ruler?.year,data:p,description:[p.summary,...(p.journey||[]).flatMap(j=>[j.label,j.text])].filter(Boolean).join(' ')});}
- for(const e of D.events)entries.push({key:'event:'+e.id,type:'event',title:e.name,aliases:[e.name],relatedNames:(e.participants||[]).flatMap(p=>personAliases(p.name)),states:e.states,year:e.year,...(Object.prototype.hasOwnProperty.call(e,'endYear')?{until:e.endYear}:{}),data:e,description:narrativeText(e)});
+ for(const p of people.values()){p.states=[...new Set(p.states)].filter(id=>byId(id));p.rulerKeys=[...new Set(p.rulerKeys)];const event=D.events.find(e=>p.eventIds.includes(e.id)),ruler=entries.find(e=>p.rulerKeys.includes(e.key));entries.push({key:'person:'+p.id,type:'person',title:p.name,aliases:[...personAliases(p.name,p.summary),...(p.aliases||[]),...(shared?.aliases[p.id]||[])],states:p.states,year:event?.year??ruler?.year,data:p,description:[p.summary,...(p.journey||[]).flatMap(j=>[j.label,j.text])].filter(Boolean).join(' ')});}
+ for(const e of D.events)entries.push({key:'event:'+e.id,type:'event',title:e.name,aliases:[e.name,...(shared?.events[e.id]||[])],relatedNames:(e.participants||[]).flatMap(p=>personAliases(p.name)),states:e.states,year:e.year,...(Object.prototype.hasOwnProperty.call(e,'endYear')?{until:e.endYear}:{}),data:e,description:narrativeText(e)});
  return entries;
 }
 

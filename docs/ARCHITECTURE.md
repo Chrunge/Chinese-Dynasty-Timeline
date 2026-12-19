@@ -11,6 +11,12 @@ flowchart TB
   C --> D[专题数据、出处索引和实体导航]
   S[src 页面、样式与手写算法] --> E[build.mjs 统一构建]
   D --> E
+  AA[data/shared 跨卷关系、地名与史源] --> AB[lib/foundation.mjs 共享五库]
+  C --> AB
+  AB --> AC[dist/history-core.json]
+  AC --> AD[山河纪年构建校验] --> AE[地图七库和分卷网页]
+  AF[疆域、专题与地图补充] --> AD
+  AB -->|异名与地名搜索索引| E
   E --> F[dist 独立页面、资源版本与发布清单]
   F --> G[浏览器 app 与 startup]
   G --> H[history 查询、search 搜索]
@@ -30,6 +36,10 @@ flowchart TB
 ~~~
 
 传记总集只由构建程序读取；公共 app.js 中的 biography 仅包含活动筛选和轨迹算法，不携带全专题正文。出处总索引 corpus.json 不作为首屏脚本加载。
+
+## 与《山河纪年》共用资料
+
+[五库维护说明](../data/shared/README.md)列出各类原件与编号规则。两站使用同一套正式分卷、传记补充和即位纪年。构建时，年表先生成包含文件摘要的资料包，再把包的摘要登记到 `dist/release.json`。地图按这两层摘要核对资料版本，只读取 JSON。年表页面只带检索用的异名和古今地名，不额外下载整个资料包。
 
 ## 目录与模块
 

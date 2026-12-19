@@ -1,11 +1,11 @@
 {
   "xia-shang": {
     "people": 67,
-    "sha256": "710d40f21466108d37a831e0484b1b77d9c1fed2c533a12b3b7068c10cf164a6"
+    "sha256": "e3381cc2f91a89f9bf23a3be1c08131119b288ed7bd248992ecbc4fdacc2b290"
   },
   "zhou": {
     "people": 116,
-    "sha256": "d9b373e2084d8ac7fd5abafe1b73e2880ddc23fbb9d88102f7f2a8c59d289625"
+    "sha256": "8baa0d03a39c8cce2e478f219a3ea855f35bf17a5ff602e6cc424d182d6fbba5"
   },
   "qin-han": {
     "people": 78,
@@ -13,15 +13,15 @@
   },
   "three-kingdoms": {
     "people": 51,
-    "sha256": "0f092a9b81d4136a19d663381da256e27fa01ed0a7f89e0b20d599a0a7e2e8ea"
+    "sha256": "c2af5b6daecb4354ce4bf11ce728cc08ffd325f25615c7744700b5d0151d321e"
   },
   "wei-jin-nan-bei": {
     "people": 142,
-    "sha256": "622bb068ffe39ca9ecc336f75fc59c99f70317a3ec54c361873562ea76cd8ad9"
+    "sha256": "369a1d36bf43ba3bb8af427f469c5b64bd1dd3e3748db0bb9822813894d7abdf"
   },
   "sui-tang": {
     "people": 70,
-    "sha256": "e17c820200fda5d3a3e917455b989c34fd74c4d39d643d4148cad508078351b7"
+    "sha256": "2d7a4a7c788a6aaf5952cea12413a2cee4378f6aaf95a574253714bdb126f441"
   },
   "five-dynasties": {
     "people": 69,
